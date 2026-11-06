@@ -2088,3 +2088,64 @@ footer {
 .upgrade-version.from { color: var(--text-muted); }
 .upgrade-version.to   { color: var(--ok); }
 .upgrade-arrow        { color: var(--text-muted); font-weight: 400; }
+
+/* ── Print / PDF export ───────────────────────────────────────── */
+@media print {
+    @page {
+        margin: 12mm;
+    }
+    /* Sizes are rem-based: shrinking the root scales all text and spacing
+       (screen default is 16px). */
+    html {
+        font-size: 11px;
+    }
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    body {
+        background: #fff;
+    }
+    .site-header {
+        position: static;
+        padding: 0.75rem 1rem;
+    }
+    /* Interactive-only controls */
+    .site-nav,
+    .filters,
+    .drawer-overlay,
+    .drawer-panel {
+        display: none !important;
+    }
+    .table-wrap {
+        overflow: visible;
+    }
+    /* d3 charts are fixed-size SVGs (viewBox): scale them with the smaller
+       print typography instead of keeping their 220px screen height. */
+    .chart-container {
+        min-height: 0;
+    }
+    .chart-container svg {
+        width: auto;
+        height: 13rem;
+    }
+    /* Keep cards, charts and rows whole across page breaks */
+    .stat-card,
+    .chart-card,
+    .charts-row,
+    .metadata-bar,
+    tr {
+        break-inside: avoid;
+    }
+    h1,
+    h2,
+    h3,
+    h4 {
+        break-after: avoid;
+    }
+    /* Analyze report: summary first, then one module per page */
+    .analyze-summary + h2,
+    .module + .module {
+        break-before: page;
+    }
+}
