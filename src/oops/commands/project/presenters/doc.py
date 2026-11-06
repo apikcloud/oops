@@ -14,6 +14,7 @@ from __future__ import annotations
 from oops.core.models import Result
 from oops.output.base import Presenter
 from oops.output.docmodel import build_index, group_models_by_bare, resolve_ref
+from oops.services.project_pipeline import attach_inventory
 
 
 class ProjectDocPresenter(Presenter[Result]):
@@ -38,7 +39,7 @@ class ProjectDocPresenter(Presenter[Result]):
             for v in mod.get("views", []):
                 v["model_ref"] = resolve_ref(v.get("model"), index)
                 v["inherit_ref"] = resolve_ref(v.get("inherit_id"), index)
-            mod["inventory"] = inventory.get(mod["module"], {})
+        attach_inventory(modules, inventory)
 
         models_by_bare = group_models_by_bare(modules)
 

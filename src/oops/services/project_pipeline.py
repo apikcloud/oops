@@ -74,6 +74,16 @@ def build_inventory(
     return inventory
 
 
+def attach_inventory(modules: list[dict], inventory: dict[str, dict]) -> None:
+    """Set ``mod["inventory"]`` on each IR module from a ``build_inventory`` mapping.
+
+    Modules absent from the inventory (e.g. not at the project root) get an
+    empty dict, so consumers can fall back to the KB ``node.origin``.
+    """
+    for mod in modules:
+        mod["inventory"] = inventory.get(mod["module"], {})
+
+
 def build_ir(repo, repo_path: Path, module_paths: list[Path], refresh: bool) -> dict:
     """Stage B — analyze the given modules in-process, returning the IR dict."""
     from oops.commands.addons.analyze import run_analysis
