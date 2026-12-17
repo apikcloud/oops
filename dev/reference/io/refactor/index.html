@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -28,10 +28,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3106,55 +3106,55 @@ are applied.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/io/refactor.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-394">394</a></span>
-<span class="normal"><a href="#__codelineno-0-395">395</a></span>
-<span class="normal"><a href="#__codelineno-0-396">396</a></span>
-<span class="normal"><a href="#__codelineno-0-397">397</a></span>
-<span class="normal"><a href="#__codelineno-0-398">398</a></span>
-<span class="normal"><a href="#__codelineno-0-399">399</a></span>
-<span class="normal"><a href="#__codelineno-0-400">400</a></span>
-<span class="normal"><a href="#__codelineno-0-401">401</a></span>
-<span class="normal"><a href="#__codelineno-0-402">402</a></span>
-<span class="normal"><a href="#__codelineno-0-403">403</a></span>
-<span class="normal"><a href="#__codelineno-0-404">404</a></span>
-<span class="normal"><a href="#__codelineno-0-405">405</a></span>
-<span class="normal"><a href="#__codelineno-0-406">406</a></span>
-<span class="normal"><a href="#__codelineno-0-407">407</a></span>
-<span class="normal"><a href="#__codelineno-0-408">408</a></span>
-<span class="normal"><a href="#__codelineno-0-409">409</a></span>
-<span class="normal"><a href="#__codelineno-0-410">410</a></span>
-<span class="normal"><a href="#__codelineno-0-411">411</a></span>
-<span class="normal"><a href="#__codelineno-0-412">412</a></span>
-<span class="normal"><a href="#__codelineno-0-413">413</a></span>
-<span class="normal"><a href="#__codelineno-0-414">414</a></span>
-<span class="normal"><a href="#__codelineno-0-415">415</a></span>
-<span class="normal"><a href="#__codelineno-0-416">416</a></span>
-<span class="normal"><a href="#__codelineno-0-417">417</a></span>
-<span class="normal"><a href="#__codelineno-0-418">418</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-394"><a id="__codelineno-0-394" name="__codelineno-0-394"></a><span class="k">def</span><span class="w"> </span><span class="nf">rewrite_file</span><span class="p">(</span><span class="n">py_file</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">classes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ClassInfo</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="__span-0-395"><a id="__codelineno-0-395" name="__codelineno-0-395"></a><span class="w">    </span><span class="sd">"""Rewrite a Python source file by injecting section headers and docstring skeletons.</span>
-</span><span id="__span-0-396"><a id="__codelineno-0-396" name="__codelineno-0-396"></a>
-</span><span id="__span-0-397"><a id="__codelineno-0-397" name="__codelineno-0-397"></a><span class="sd">    Uses ``libcst`` for AST-preserving rewriting so comments and formatting are</span>
-</span><span id="__span-0-398"><a id="__codelineno-0-398" name="__codelineno-0-398"></a><span class="sd">    retained. Returns the original source unchanged when ``classes`` is empty or</span>
-</span><span id="__span-0-399"><a id="__codelineno-0-399" name="__codelineno-0-399"></a><span class="sd">    the file fails to parse.</span>
-</span><span id="__span-0-400"><a id="__codelineno-0-400" name="__codelineno-0-400"></a>
-</span><span id="__span-0-401"><a id="__codelineno-0-401" name="__codelineno-0-401"></a><span class="sd">    Args:</span>
-</span><span id="__span-0-402"><a id="__codelineno-0-402" name="__codelineno-0-402"></a><span class="sd">        py_file: Path to the Python source file to rewrite.</span>
-</span><span id="__span-0-403"><a id="__codelineno-0-403" name="__codelineno-0-403"></a><span class="sd">        classes: Analysis result from ``analyse_file``; drives which rewrites</span>
-</span><span id="__span-0-404"><a id="__codelineno-0-404" name="__codelineno-0-404"></a><span class="sd">            are applied.</span>
-</span><span id="__span-0-405"><a id="__codelineno-0-405" name="__codelineno-0-405"></a>
-</span><span id="__span-0-406"><a id="__codelineno-0-406" name="__codelineno-0-406"></a><span class="sd">    Returns:</span>
-</span><span id="__span-0-407"><a id="__codelineno-0-407" name="__codelineno-0-407"></a><span class="sd">        Rewritten source code as a string, or the original source on failure.</span>
-</span><span id="__span-0-408"><a id="__codelineno-0-408" name="__codelineno-0-408"></a><span class="sd">    """</span>
-</span><span id="__span-0-409"><a id="__codelineno-0-409" name="__codelineno-0-409"></a>    <span class="n">source</span> <span class="o">=</span> <span class="n">py_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
-</span><span id="__span-0-410"><a id="__codelineno-0-410" name="__codelineno-0-410"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">classes</span><span class="p">:</span>
-</span><span id="__span-0-411"><a id="__codelineno-0-411" name="__codelineno-0-411"></a>        <span class="k">return</span> <span class="n">source</span>
-</span><span id="__span-0-412"><a id="__codelineno-0-412" name="__codelineno-0-412"></a>    <span class="k">try</span><span class="p">:</span>
-</span><span id="__span-0-413"><a id="__codelineno-0-413" name="__codelineno-0-413"></a>        <span class="n">tree</span> <span class="o">=</span> <span class="n">cst</span><span class="o">.</span><span class="n">parse_module</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-</span><span id="__span-0-414"><a id="__codelineno-0-414" name="__codelineno-0-414"></a>    <span class="k">except</span> <span class="n">cst</span><span class="o">.</span><span class="n">ParserSyntaxError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-</span><span id="__span-0-415"><a id="__codelineno-0-415" name="__codelineno-0-415"></a>        <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Cannot parse </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">py_file</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
-</span><span id="__span-0-416"><a id="__codelineno-0-416" name="__codelineno-0-416"></a>        <span class="k">return</span> <span class="n">source</span>
-</span><span id="__span-0-417"><a id="__codelineno-0-417" name="__codelineno-0-417"></a>    <span class="n">new_tree</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">_ModelRewriter</span><span class="p">(</span><span class="n">classes</span><span class="p">))</span>
-</span><span id="__span-0-418"><a id="__codelineno-0-418" name="__codelineno-0-418"></a>    <span class="k">return</span> <span class="n">new_tree</span><span class="o">.</span><span class="n">code</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-401">401</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-402">402</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-403">403</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-404">404</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-405">405</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-406">406</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-407">407</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-408">408</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-409">409</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-410">410</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-411">411</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-412">412</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-413">413</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-414">414</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-415">415</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-416">416</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-417">417</a></span>
+<span class="normal"><a href="#oops.io.refactor.rewrite_file--source--__codelineno-0-418">418</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.io.refactor.rewrite_file--source--__span-0-394"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-394" name="oops.io.refactor.rewrite_file--source--__codelineno-0-394"></a><span class="k">def</span><span class="w"> </span><span class="nf">rewrite_file</span><span class="p">(</span><span class="n">py_file</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">classes</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">ClassInfo</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-395"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-395" name="oops.io.refactor.rewrite_file--source--__codelineno-0-395"></a><span class="w">    </span><span class="sd">"""Rewrite a Python source file by injecting section headers and docstring skeletons.</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-396"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-396" name="oops.io.refactor.rewrite_file--source--__codelineno-0-396"></a>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-397"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-397" name="oops.io.refactor.rewrite_file--source--__codelineno-0-397"></a><span class="sd">    Uses ``libcst`` for AST-preserving rewriting so comments and formatting are</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-398"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-398" name="oops.io.refactor.rewrite_file--source--__codelineno-0-398"></a><span class="sd">    retained. Returns the original source unchanged when ``classes`` is empty or</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-399"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-399" name="oops.io.refactor.rewrite_file--source--__codelineno-0-399"></a><span class="sd">    the file fails to parse.</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-400"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-400" name="oops.io.refactor.rewrite_file--source--__codelineno-0-400"></a>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-401"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-401" name="oops.io.refactor.rewrite_file--source--__codelineno-0-401"></a><span class="sd">    Args:</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-402"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-402" name="oops.io.refactor.rewrite_file--source--__codelineno-0-402"></a><span class="sd">        py_file: Path to the Python source file to rewrite.</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-403"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-403" name="oops.io.refactor.rewrite_file--source--__codelineno-0-403"></a><span class="sd">        classes: Analysis result from ``analyse_file``; drives which rewrites</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-404"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-404" name="oops.io.refactor.rewrite_file--source--__codelineno-0-404"></a><span class="sd">            are applied.</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-405"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-405" name="oops.io.refactor.rewrite_file--source--__codelineno-0-405"></a>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-406"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-406" name="oops.io.refactor.rewrite_file--source--__codelineno-0-406"></a><span class="sd">    Returns:</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-407"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-407" name="oops.io.refactor.rewrite_file--source--__codelineno-0-407"></a><span class="sd">        Rewritten source code as a string, or the original source on failure.</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-408"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-408" name="oops.io.refactor.rewrite_file--source--__codelineno-0-408"></a><span class="sd">    """</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-409"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-409" name="oops.io.refactor.rewrite_file--source--__codelineno-0-409"></a>    <span class="n">source</span> <span class="o">=</span> <span class="n">py_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-410"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-410" name="oops.io.refactor.rewrite_file--source--__codelineno-0-410"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">classes</span><span class="p">:</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-411"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-411" name="oops.io.refactor.rewrite_file--source--__codelineno-0-411"></a>        <span class="k">return</span> <span class="n">source</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-412"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-412" name="oops.io.refactor.rewrite_file--source--__codelineno-0-412"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-413"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-413" name="oops.io.refactor.rewrite_file--source--__codelineno-0-413"></a>        <span class="n">tree</span> <span class="o">=</span> <span class="n">cst</span><span class="o">.</span><span class="n">parse_module</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-414"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-414" name="oops.io.refactor.rewrite_file--source--__codelineno-0-414"></a>    <span class="k">except</span> <span class="n">cst</span><span class="o">.</span><span class="n">ParserSyntaxError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-415"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-415" name="oops.io.refactor.rewrite_file--source--__codelineno-0-415"></a>        <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Cannot parse </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">py_file</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-416"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-416" name="oops.io.refactor.rewrite_file--source--__codelineno-0-416"></a>        <span class="k">return</span> <span class="n">source</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-417"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-417" name="oops.io.refactor.rewrite_file--source--__codelineno-0-417"></a>    <span class="n">new_tree</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">_ModelRewriter</span><span class="p">(</span><span class="n">classes</span><span class="p">))</span>
+</span><span id="oops.io.refactor.rewrite_file--source--__span-0-418"><a id="oops.io.refactor.rewrite_file--source--__codelineno-0-418" name="oops.io.refactor.rewrite_file--source--__codelineno-0-418"></a>    <span class="k">return</span> <span class="n">new_tree</span><span class="o">.</span><span class="n">code</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -3257,10 +3257,10 @@ are applied.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../js/timeago.min.js"></script>
       

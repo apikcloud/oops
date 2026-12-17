@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -28,10 +28,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3318,33 +3318,33 @@ function itself stays free of any <code>oops.core.config</code> dependency.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/io/installed_modules.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-46">46</a></span>
-<span class="normal"><a href="#__codelineno-0-47">47</a></span>
-<span class="normal"><a href="#__codelineno-0-48">48</a></span>
-<span class="normal"><a href="#__codelineno-0-49">49</a></span>
-<span class="normal"><a href="#__codelineno-0-50">50</a></span>
-<span class="normal"><a href="#__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#__codelineno-0-52">52</a></span>
-<span class="normal"><a href="#__codelineno-0-53">53</a></span>
-<span class="normal"><a href="#__codelineno-0-54">54</a></span>
-<span class="normal"><a href="#__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#__codelineno-0-56">56</a></span>
-<span class="normal"><a href="#__codelineno-0-57">57</a></span>
-<span class="normal"><a href="#__codelineno-0-58">58</a></span>
-<span class="normal"><a href="#__codelineno-0-59">59</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46"></a><span class="k">def</span><span class="w"> </span><span class="nf">installed_modules_path</span><span class="p">(</span><span class="n">repo_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="w">    </span><span class="sd">"""Return the conventional path of the installed-modules file.</span>
-</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48"></a>
-</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49"></a><span class="sd">    Config-aware wrapper around ``oops_engine.paths.installed_modules_path()``</span>
-</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="sd">    — supplies ``config.project.file_installed_modules`` so the engine-side</span>
-</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="sd">    function itself stays free of any ``oops.core.config`` dependency.</span>
-</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52"></a>
-</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="sd">    Args:</span>
-</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54"></a><span class="sd">        repo_root: Repository root directory.</span>
-</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55"></a>
-</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56"></a><span class="sd">    Returns:</span>
-</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="sd">        Path to the installed-modules file (may not exist yet).</span>
-</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58"></a><span class="sd">    """</span>
-</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59"></a>    <span class="k">return</span> <span class="n">_engine_installed_modules_path</span><span class="p">(</span><span class="n">repo_root</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">file_installed_modules</span><span class="p">)</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.installed_modules_path--source--__codelineno-0-59">59</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-46"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-46" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-46"></a><span class="k">def</span><span class="w"> </span><span class="nf">installed_modules_path</span><span class="p">(</span><span class="n">repo_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-47"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-47" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-47"></a><span class="w">    </span><span class="sd">"""Return the conventional path of the installed-modules file.</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-48"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-48" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-48"></a>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-49"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-49" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-49"></a><span class="sd">    Config-aware wrapper around ``oops_engine.paths.installed_modules_path()``</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-50"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-50" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-50"></a><span class="sd">    — supplies ``config.project.file_installed_modules`` so the engine-side</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-51"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-51" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-51"></a><span class="sd">    function itself stays free of any ``oops.core.config`` dependency.</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-52"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-52" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-52"></a>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-53"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-53" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-53"></a><span class="sd">    Args:</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-54"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-54" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-54"></a><span class="sd">        repo_root: Repository root directory.</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-55"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-55" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-55"></a>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-56"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-56" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-56"></a><span class="sd">    Returns:</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-57"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-57" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-57"></a><span class="sd">        Path to the installed-modules file (may not exist yet).</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-58"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-58" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-58"></a><span class="sd">    """</span>
+</span><span id="oops.io.installed_modules.installed_modules_path--source--__span-0-59"><a id="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-59" name="oops.io.installed_modules.installed_modules_path--source--__codelineno-0-59"></a>    <span class="k">return</span> <span class="n">_engine_installed_modules_path</span><span class="p">(</span><span class="n">repo_root</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">file_installed_modules</span><span class="p">)</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -3455,107 +3455,107 @@ Blank lines are ignored. One module name per non-comment line.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/io/installed_modules.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-62"> 62</a></span>
-<span class="normal"><a href="#__codelineno-0-63"> 63</a></span>
-<span class="normal"><a href="#__codelineno-0-64"> 64</a></span>
-<span class="normal"><a href="#__codelineno-0-65"> 65</a></span>
-<span class="normal"><a href="#__codelineno-0-66"> 66</a></span>
-<span class="normal"><a href="#__codelineno-0-67"> 67</a></span>
-<span class="normal"><a href="#__codelineno-0-68"> 68</a></span>
-<span class="normal"><a href="#__codelineno-0-69"> 69</a></span>
-<span class="normal"><a href="#__codelineno-0-70"> 70</a></span>
-<span class="normal"><a href="#__codelineno-0-71"> 71</a></span>
-<span class="normal"><a href="#__codelineno-0-72"> 72</a></span>
-<span class="normal"><a href="#__codelineno-0-73"> 73</a></span>
-<span class="normal"><a href="#__codelineno-0-74"> 74</a></span>
-<span class="normal"><a href="#__codelineno-0-75"> 75</a></span>
-<span class="normal"><a href="#__codelineno-0-76"> 76</a></span>
-<span class="normal"><a href="#__codelineno-0-77"> 77</a></span>
-<span class="normal"><a href="#__codelineno-0-78"> 78</a></span>
-<span class="normal"><a href="#__codelineno-0-79"> 79</a></span>
-<span class="normal"><a href="#__codelineno-0-80"> 80</a></span>
-<span class="normal"><a href="#__codelineno-0-81"> 81</a></span>
-<span class="normal"><a href="#__codelineno-0-82"> 82</a></span>
-<span class="normal"><a href="#__codelineno-0-83"> 83</a></span>
-<span class="normal"><a href="#__codelineno-0-84"> 84</a></span>
-<span class="normal"><a href="#__codelineno-0-85"> 85</a></span>
-<span class="normal"><a href="#__codelineno-0-86"> 86</a></span>
-<span class="normal"><a href="#__codelineno-0-87"> 87</a></span>
-<span class="normal"><a href="#__codelineno-0-88"> 88</a></span>
-<span class="normal"><a href="#__codelineno-0-89"> 89</a></span>
-<span class="normal"><a href="#__codelineno-0-90"> 90</a></span>
-<span class="normal"><a href="#__codelineno-0-91"> 91</a></span>
-<span class="normal"><a href="#__codelineno-0-92"> 92</a></span>
-<span class="normal"><a href="#__codelineno-0-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-0-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-0-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#__codelineno-0-103">103</a></span>
-<span class="normal"><a href="#__codelineno-0-104">104</a></span>
-<span class="normal"><a href="#__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#__codelineno-0-107">107</a></span>
-<span class="normal"><a href="#__codelineno-0-108">108</a></span>
-<span class="normal"><a href="#__codelineno-0-109">109</a></span>
-<span class="normal"><a href="#__codelineno-0-110">110</a></span>
-<span class="normal"><a href="#__codelineno-0-111">111</a></span>
-<span class="normal"><a href="#__codelineno-0-112">112</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62"></a><span class="k">def</span><span class="w"> </span><span class="nf">read_installed_modules</span><span class="p">(</span><span class="n">repo_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InstalledModules</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63"></a><span class="w">    </span><span class="sd">"""Read installed_modules.txt at the project root.</span>
-</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64"></a>
-</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="sd">    Args:</span>
-</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="sd">        repo_root: Repository root directory.</span>
-</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67"></a>
-</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="sd">    Returns:</span>
-</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69"></a><span class="sd">        Parsed ``InstalledModules`` instance, or ``None`` when the file does not</span>
-</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="sd">        exist. The caller decides whether absence is fatal or informational.</span>
-</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71"></a>
-</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72"></a><span class="sd">    Header lines accepted (case-sensitive)::</span>
-</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73"></a>
-</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74"></a><span class="sd">        # generated_at: 2026-05-09T11:46:14Z</span>
-</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75"></a><span class="sd">        # generated_by: &lt;free-form&gt;</span>
-</span><span id="__span-0-76"><a id="__codelineno-0-76" name="__codelineno-0-76"></a>
-</span><span id="__span-0-77"><a id="__codelineno-0-77" name="__codelineno-0-77"></a><span class="sd">    Other ``#`` lines are treated as plain comments and ignored.</span>
-</span><span id="__span-0-78"><a id="__codelineno-0-78" name="__codelineno-0-78"></a><span class="sd">    Blank lines are ignored. One module name per non-comment line.</span>
-</span><span id="__span-0-79"><a id="__codelineno-0-79" name="__codelineno-0-79"></a><span class="sd">    """</span>
-</span><span id="__span-0-80"><a id="__codelineno-0-80" name="__codelineno-0-80"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">installed_modules_path</span><span class="p">(</span><span class="n">repo_root</span><span class="p">)</span>
-</span><span id="__span-0-81"><a id="__codelineno-0-81" name="__codelineno-0-81"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-</span><span id="__span-0-82"><a id="__codelineno-0-82" name="__codelineno-0-82"></a>        <span class="k">return</span> <span class="kc">None</span>
-</span><span id="__span-0-83"><a id="__codelineno-0-83" name="__codelineno-0-83"></a>
-</span><span id="__span-0-84"><a id="__codelineno-0-84" name="__codelineno-0-84"></a>    <span class="n">generated_at</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-0-85"><a id="__codelineno-0-85" name="__codelineno-0-85"></a>    <span class="n">generated_by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-0-86"><a id="__codelineno-0-86" name="__codelineno-0-86"></a>    <span class="n">seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># insertion-order dedup via dict</span>
-</span><span id="__span-0-87"><a id="__codelineno-0-87" name="__codelineno-0-87"></a>
-</span><span id="__span-0-88"><a id="__codelineno-0-88" name="__codelineno-0-88"></a>    <span class="k">for</span> <span class="n">raw_line</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
-</span><span id="__span-0-89"><a id="__codelineno-0-89" name="__codelineno-0-89"></a>        <span class="n">line</span> <span class="o">=</span> <span class="n">raw_line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-</span><span id="__span-0-90"><a id="__codelineno-0-90" name="__codelineno-0-90"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
-</span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91"></a>            <span class="k">continue</span>
-</span><span id="__span-0-92"><a id="__codelineno-0-92" name="__codelineno-0-92"></a>        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
-</span><span id="__span-0-93"><a id="__codelineno-0-93" name="__codelineno-0-93"></a>            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"# generated_at:"</span><span class="p">):</span>
-</span><span id="__span-0-94"><a id="__codelineno-0-94" name="__codelineno-0-94"></a>                <span class="n">value</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"# generated_at:"</span><span class="p">)</span> <span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-</span><span id="__span-0-95"><a id="__codelineno-0-95" name="__codelineno-0-95"></a>                <span class="k">try</span><span class="p">:</span>
-</span><span id="__span-0-96"><a id="__codelineno-0-96" name="__codelineno-0-96"></a>                    <span class="n">generated_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="s2">"+00:00"</span><span class="p">))</span>
-</span><span id="__span-0-97"><a id="__codelineno-0-97" name="__codelineno-0-97"></a>                <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span id="__span-0-98"><a id="__codelineno-0-98" name="__codelineno-0-98"></a>                    <span class="n">generated_at</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-0-99"><a id="__codelineno-0-99" name="__codelineno-0-99"></a>            <span class="k">elif</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"# generated_by:"</span><span class="p">):</span>
-</span><span id="__span-0-100"><a id="__codelineno-0-100" name="__codelineno-0-100"></a>                <span class="n">generated_by</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"# generated_by:"</span><span class="p">)</span> <span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-</span><span id="__span-0-101"><a id="__codelineno-0-101" name="__codelineno-0-101"></a>            <span class="k">continue</span>
-</span><span id="__span-0-102"><a id="__codelineno-0-102" name="__codelineno-0-102"></a>        <span class="n">seen</span><span class="p">[</span><span class="n">line</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="__span-0-103"><a id="__codelineno-0-103" name="__codelineno-0-103"></a>
-</span><span id="__span-0-104"><a id="__codelineno-0-104" name="__codelineno-0-104"></a>    <span class="k">if</span> <span class="n">generated_at</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-105"><a id="__codelineno-0-105" name="__codelineno-0-105"></a>        <span class="n">generated_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
-</span><span id="__span-0-106"><a id="__codelineno-0-106" name="__codelineno-0-106"></a>
-</span><span id="__span-0-107"><a id="__codelineno-0-107" name="__codelineno-0-107"></a>    <span class="k">return</span> <span class="n">InstalledModules</span><span class="p">(</span>
-</span><span id="__span-0-108"><a id="__codelineno-0-108" name="__codelineno-0-108"></a>        <span class="n">modules</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">seen</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
-</span><span id="__span-0-109"><a id="__codelineno-0-109" name="__codelineno-0-109"></a>        <span class="n">generated_at</span><span class="o">=</span><span class="n">generated_at</span><span class="p">,</span>
-</span><span id="__span-0-110"><a id="__codelineno-0-110" name="__codelineno-0-110"></a>        <span class="n">generated_by</span><span class="o">=</span><span class="n">generated_by</span><span class="p">,</span>
-</span><span id="__span-0-111"><a id="__codelineno-0-111" name="__codelineno-0-111"></a>        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
-</span><span id="__span-0-112"><a id="__codelineno-0-112" name="__codelineno-0-112"></a>    <span class="p">)</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#oops.io.installed_modules.read_installed_modules--source--__codelineno-0-112">112</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-62"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-62" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-62"></a><span class="k">def</span><span class="w"> </span><span class="nf">read_installed_modules</span><span class="p">(</span><span class="n">repo_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InstalledModules</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-63"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-63" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-63"></a><span class="w">    </span><span class="sd">"""Read installed_modules.txt at the project root.</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-64"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-64" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-64"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-65"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-65" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-65"></a><span class="sd">    Args:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-66"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-66" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-66"></a><span class="sd">        repo_root: Repository root directory.</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-67"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-67" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-67"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-68"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-68" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-68"></a><span class="sd">    Returns:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-69"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-69" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-69"></a><span class="sd">        Parsed ``InstalledModules`` instance, or ``None`` when the file does not</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-70"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-70" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-70"></a><span class="sd">        exist. The caller decides whether absence is fatal or informational.</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-71"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-71" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-71"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-72"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-72" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-72"></a><span class="sd">    Header lines accepted (case-sensitive)::</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-73"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-73" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-73"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-74"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-74" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-74"></a><span class="sd">        # generated_at: 2026-05-09T11:46:14Z</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-75"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-75" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-75"></a><span class="sd">        # generated_by: &lt;free-form&gt;</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-76"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-76" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-76"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-77"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-77" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-77"></a><span class="sd">    Other ``#`` lines are treated as plain comments and ignored.</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-78"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-78" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-78"></a><span class="sd">    Blank lines are ignored. One module name per non-comment line.</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-79"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-79" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-79"></a><span class="sd">    """</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-80"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-80" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-80"></a>    <span class="n">path</span> <span class="o">=</span> <span class="n">installed_modules_path</span><span class="p">(</span><span class="n">repo_root</span><span class="p">)</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-81"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-81" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-81"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-82"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-82" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-82"></a>        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-83"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-83" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-83"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-84"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-84" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-84"></a>    <span class="n">generated_at</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-85"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-85" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-85"></a>    <span class="n">generated_by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-86"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-86" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-86"></a>    <span class="n">seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># insertion-order dedup via dict</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-87"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-87" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-87"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-88"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-88" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-88"></a>    <span class="k">for</span> <span class="n">raw_line</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-89"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-89" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-89"></a>        <span class="n">line</span> <span class="o">=</span> <span class="n">raw_line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-90"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-90" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-90"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-91"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-91" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-91"></a>            <span class="k">continue</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-92"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-92" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-92"></a>        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-93"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-93" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-93"></a>            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"# generated_at:"</span><span class="p">):</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-94"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-94" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-94"></a>                <span class="n">value</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"# generated_at:"</span><span class="p">)</span> <span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-95"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-95" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-95"></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-96"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-96" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-96"></a>                    <span class="n">generated_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="s2">"+00:00"</span><span class="p">))</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-97"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-97" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-97"></a>                <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-98"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-98" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-98"></a>                    <span class="n">generated_at</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-99"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-99" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-99"></a>            <span class="k">elif</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"# generated_by:"</span><span class="p">):</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-100"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-100" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-100"></a>                <span class="n">generated_by</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"# generated_by:"</span><span class="p">)</span> <span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-101"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-101" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-101"></a>            <span class="k">continue</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-102"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-102" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-102"></a>        <span class="n">seen</span><span class="p">[</span><span class="n">line</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-103"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-103" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-103"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-104"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-104" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-104"></a>    <span class="k">if</span> <span class="n">generated_at</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-105"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-105" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-105"></a>        <span class="n">generated_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-106"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-106" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-106"></a>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-107"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-107" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-107"></a>    <span class="k">return</span> <span class="n">InstalledModules</span><span class="p">(</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-108"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-108" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-108"></a>        <span class="n">modules</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">seen</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-109"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-109" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-109"></a>        <span class="n">generated_at</span><span class="o">=</span><span class="n">generated_at</span><span class="p">,</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-110"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-110" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-110"></a>        <span class="n">generated_by</span><span class="o">=</span><span class="n">generated_by</span><span class="p">,</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-111"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-111" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-111"></a>        <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+</span><span id="oops.io.installed_modules.read_installed_modules--source--__span-0-112"><a id="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-112" name="oops.io.installed_modules.read_installed_modules--source--__codelineno-0-112"></a>    <span class="p">)</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -3658,10 +3658,10 @@ Blank lines are ignored. One module name per non-comment line.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../js/timeago.min.js"></script>
       

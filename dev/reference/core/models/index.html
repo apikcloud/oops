@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -28,10 +28,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3658,41 +3658,41 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/core/models.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-86"> 86</a></span>
-<span class="normal"><a href="#__codelineno-0-87"> 87</a></span>
-<span class="normal"><a href="#__codelineno-0-88"> 88</a></span>
-<span class="normal"><a href="#__codelineno-0-89"> 89</a></span>
-<span class="normal"><a href="#__codelineno-0-90"> 90</a></span>
-<span class="normal"><a href="#__codelineno-0-91"> 91</a></span>
-<span class="normal"><a href="#__codelineno-0-92"> 92</a></span>
-<span class="normal"><a href="#__codelineno-0-93"> 93</a></span>
-<span class="normal"><a href="#__codelineno-0-94"> 94</a></span>
-<span class="normal"><a href="#__codelineno-0-95"> 95</a></span>
-<span class="normal"><a href="#__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#__codelineno-0-102">102</a></span>
-<span class="normal"><a href="#__codelineno-0-103">103</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-86"><a id="__codelineno-0-86" name="__codelineno-0-86"></a><span class="nd">@classmethod</span>
-</span><span id="__span-0-87"><a id="__codelineno-0-87" name="__codelineno-0-87"></a><span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">";"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"CommitInfo"</span><span class="p">:</span>
-</span><span id="__span-0-88"><a id="__codelineno-0-88" name="__codelineno-0-88"></a><span class="w">    </span><span class="sd">""" "--pretty=format:%h;%an;%ae;%ad;%s"</span>
-</span><span id="__span-0-89"><a id="__codelineno-0-89" name="__codelineno-0-89"></a><span class="sd">    1. sha</span>
-</span><span id="__span-0-90"><a id="__codelineno-0-90" name="__codelineno-0-90"></a><span class="sd">    2. author name</span>
-</span><span id="__span-0-91"><a id="__codelineno-0-91" name="__codelineno-0-91"></a><span class="sd">    3. author email</span>
-</span><span id="__span-0-92"><a id="__codelineno-0-92" name="__codelineno-0-92"></a><span class="sd">    4. date (ISO 8601 format)</span>
-</span><span id="__span-0-93"><a id="__codelineno-0-93" name="__codelineno-0-93"></a><span class="sd">    5. commit message</span>
-</span><span id="__span-0-94"><a id="__codelineno-0-94" name="__codelineno-0-94"></a><span class="sd">    """</span>
-</span><span id="__span-0-95"><a id="__codelineno-0-95" name="__codelineno-0-95"></a>    <span class="n">sha</span><span class="p">,</span> <span class="n">author</span><span class="p">,</span> <span class="n">email</span><span class="p">,</span> <span class="n">date_str</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-</span><span id="__span-0-96"><a id="__codelineno-0-96" name="__codelineno-0-96"></a>    <span class="n">commit_date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">date_str</span><span class="p">)</span>
-</span><span id="__span-0-97"><a id="__codelineno-0-97" name="__codelineno-0-97"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
-</span><span id="__span-0-98"><a id="__codelineno-0-98" name="__codelineno-0-98"></a>        <span class="n">sha</span><span class="o">=</span><span class="n">sha</span><span class="p">,</span>
-</span><span id="__span-0-99"><a id="__codelineno-0-99" name="__codelineno-0-99"></a>        <span class="n">author</span><span class="o">=</span><span class="n">author</span><span class="p">,</span>
-</span><span id="__span-0-100"><a id="__codelineno-0-100" name="__codelineno-0-100"></a>        <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span>
-</span><span id="__span-0-101"><a id="__codelineno-0-101" name="__codelineno-0-101"></a>        <span class="n">date</span><span class="o">=</span><span class="n">commit_date</span><span class="p">,</span>
-</span><span id="__span-0-102"><a id="__codelineno-0-102" name="__codelineno-0-102"></a>        <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span>
-</span><span id="__span-0-103"><a id="__codelineno-0-103" name="__codelineno-0-103"></a>    <span class="p">)</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#oops.core.models.CommitInfo.from_string--source--__codelineno-0-103">103</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.core.models.CommitInfo.from_string--source--__span-0-86"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-86" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-86"></a><span class="nd">@classmethod</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-87"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-87" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-87"></a><span class="k">def</span><span class="w"> </span><span class="nf">from_string</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">output</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">";"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"CommitInfo"</span><span class="p">:</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-88"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-88" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-88"></a><span class="w">    </span><span class="sd">""" "--pretty=format:%h;%an;%ae;%ad;%s"</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-89"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-89" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-89"></a><span class="sd">    1. sha</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-90"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-90" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-90"></a><span class="sd">    2. author name</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-91"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-91" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-91"></a><span class="sd">    3. author email</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-92"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-92" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-92"></a><span class="sd">    4. date (ISO 8601 format)</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-93"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-93" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-93"></a><span class="sd">    5. commit message</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-94"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-94" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-94"></a><span class="sd">    """</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-95"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-95" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-95"></a>    <span class="n">sha</span><span class="p">,</span> <span class="n">author</span><span class="p">,</span> <span class="n">email</span><span class="p">,</span> <span class="n">date_str</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-96"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-96" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-96"></a>    <span class="n">commit_date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">date_str</span><span class="p">)</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-97"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-97" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-97"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-98"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-98" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-98"></a>        <span class="n">sha</span><span class="o">=</span><span class="n">sha</span><span class="p">,</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-99"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-99" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-99"></a>        <span class="n">author</span><span class="o">=</span><span class="n">author</span><span class="p">,</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-100"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-100" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-100"></a>        <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-101"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-101" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-101"></a>        <span class="n">date</span><span class="o">=</span><span class="n">commit_date</span><span class="p">,</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-102"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-102" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-102"></a>        <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">,</span>
+</span><span id="oops.core.models.CommitInfo.from_string--source--__span-0-103"><a id="oops.core.models.CommitInfo.from_string--source--__codelineno-0-103" name="oops.core.models.CommitInfo.from_string--source--__codelineno-0-103"></a>    <span class="p">)</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -3902,17 +3902,17 @@ restriction and presentation are applied to it afterwards.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/core/models.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-464">464</a></span>
-<span class="normal"><a href="#__codelineno-0-465">465</a></span>
-<span class="normal"><a href="#__codelineno-0-466">466</a></span>
-<span class="normal"><a href="#__codelineno-0-467">467</a></span>
-<span class="normal"><a href="#__codelineno-0-468">468</a></span>
-<span class="normal"><a href="#__codelineno-0-469">469</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-464"><a id="__codelineno-0-464" name="__codelineno-0-464"></a><span class="k">def</span><span class="w"> </span><span class="nf">apply_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selected</span><span class="p">:</span> <span class="s2">"set[str]"</span><span class="p">,</span> <span class="n">verb</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"selected"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-465"><a id="__codelineno-0-465" name="__codelineno-0-465"></a><span class="w">    </span><span class="sd">"""Mark available actions: `verb` if selected, else skipped."""</span>
-</span><span id="__span-0-466"><a id="__codelineno-0-466" name="__codelineno-0-466"></a>    <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">:</span>
-</span><span id="__span-0-467"><a id="__codelineno-0-467" name="__codelineno-0-467"></a>        <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s2">"available"</span><span class="p">:</span>
-</span><span id="__span-0-468"><a id="__codelineno-0-468" name="__codelineno-0-468"></a>            <span class="k">continue</span>
-</span><span id="__span-0-469"><a id="__codelineno-0-469" name="__codelineno-0-469"></a>        <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">verb</span> <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">label</span> <span class="ow">in</span> <span class="n">selected</span> <span class="k">else</span> <span class="s2">"skipped"</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.core.models.Plan.apply_selection--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.apply_selection--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.apply_selection--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.apply_selection--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.apply_selection--source--__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.apply_selection--source--__codelineno-0-469">469</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.core.models.Plan.apply_selection--source--__span-0-464"><a id="oops.core.models.Plan.apply_selection--source--__codelineno-0-464" name="oops.core.models.Plan.apply_selection--source--__codelineno-0-464"></a><span class="k">def</span><span class="w"> </span><span class="nf">apply_selection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selected</span><span class="p">:</span> <span class="s2">"set[str]"</span><span class="p">,</span> <span class="n">verb</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"selected"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="oops.core.models.Plan.apply_selection--source--__span-0-465"><a id="oops.core.models.Plan.apply_selection--source--__codelineno-0-465" name="oops.core.models.Plan.apply_selection--source--__codelineno-0-465"></a><span class="w">    </span><span class="sd">"""Mark available actions: `verb` if selected, else skipped."""</span>
+</span><span id="oops.core.models.Plan.apply_selection--source--__span-0-466"><a id="oops.core.models.Plan.apply_selection--source--__codelineno-0-466" name="oops.core.models.Plan.apply_selection--source--__codelineno-0-466"></a>    <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">:</span>
+</span><span id="oops.core.models.Plan.apply_selection--source--__span-0-467"><a id="oops.core.models.Plan.apply_selection--source--__codelineno-0-467" name="oops.core.models.Plan.apply_selection--source--__codelineno-0-467"></a>        <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s2">"available"</span><span class="p">:</span>
+</span><span id="oops.core.models.Plan.apply_selection--source--__span-0-468"><a id="oops.core.models.Plan.apply_selection--source--__codelineno-0-468" name="oops.core.models.Plan.apply_selection--source--__codelineno-0-468"></a>            <span class="k">continue</span>
+</span><span id="oops.core.models.Plan.apply_selection--source--__span-0-469"><a id="oops.core.models.Plan.apply_selection--source--__codelineno-0-469" name="oops.core.models.Plan.apply_selection--source--__codelineno-0-469"></a>        <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">verb</span> <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">label</span> <span class="ow">in</span> <span class="n">selected</span> <span class="k">else</span> <span class="s2">"skipped"</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -3939,21 +3939,21 @@ restriction and presentation are applied to it afterwards.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/core/models.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-455">455</a></span>
-<span class="normal"><a href="#__codelineno-0-456">456</a></span>
-<span class="normal"><a href="#__codelineno-0-457">457</a></span>
-<span class="normal"><a href="#__codelineno-0-458">458</a></span>
-<span class="normal"><a href="#__codelineno-0-459">459</a></span>
-<span class="normal"><a href="#__codelineno-0-460">460</a></span>
-<span class="normal"><a href="#__codelineno-0-461">461</a></span>
-<span class="normal"><a href="#__codelineno-0-462">462</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-455"><a id="__codelineno-0-455" name="__codelineno-0-455"></a><span class="k">def</span><span class="w"> </span><span class="nf">restrict_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="s2">"set[str]"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-456"><a id="__codelineno-0-456" name="__codelineno-0-456"></a><span class="w">    </span><span class="sd">"""Mark available actions not in `names` as skipped.</span>
-</span><span id="__span-0-457"><a id="__codelineno-0-457" name="__codelineno-0-457"></a>
-</span><span id="__span-0-458"><a id="__codelineno-0-458" name="__codelineno-0-458"></a><span class="sd">    Used for non-interactive narrowing via CLI arguments.</span>
-</span><span id="__span-0-459"><a id="__codelineno-0-459" name="__codelineno-0-459"></a><span class="sd">    """</span>
-</span><span id="__span-0-460"><a id="__codelineno-0-460" name="__codelineno-0-460"></a>    <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">:</span>
-</span><span id="__span-0-461"><a id="__codelineno-0-461" name="__codelineno-0-461"></a>        <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"available"</span> <span class="ow">and</span> <span class="n">action</span><span class="o">.</span><span class="n">label</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
-</span><span id="__span-0-462"><a id="__codelineno-0-462" name="__codelineno-0-462"></a>            <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="s2">"skipped"</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#oops.core.models.Plan.restrict_to--source--__codelineno-0-462">462</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.core.models.Plan.restrict_to--source--__span-0-455"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-455" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-455"></a><span class="k">def</span><span class="w"> </span><span class="nf">restrict_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">names</span><span class="p">:</span> <span class="s2">"set[str]"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-456"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-456" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-456"></a><span class="w">    </span><span class="sd">"""Mark available actions not in `names` as skipped.</span>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-457"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-457" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-457"></a>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-458"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-458" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-458"></a><span class="sd">    Used for non-interactive narrowing via CLI arguments.</span>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-459"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-459" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-459"></a><span class="sd">    """</span>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-460"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-460" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-460"></a>    <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">actions</span><span class="p">:</span>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-461"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-461" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-461"></a>        <span class="k">if</span> <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"available"</span> <span class="ow">and</span> <span class="n">action</span><span class="o">.</span><span class="n">label</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+</span><span id="oops.core.models.Plan.restrict_to--source--__span-0-462"><a id="oops.core.models.Plan.restrict_to--source--__codelineno-0-462" name="oops.core.models.Plan.restrict_to--source--__codelineno-0-462"></a>            <span class="n">action</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="s2">"skipped"</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -4498,19 +4498,19 @@ filtering (via Plan.actionable) and presentation (via the presenter).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/core/models.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-214">214</a></span>
-<span class="normal"><a href="#__codelineno-0-215">215</a></span>
-<span class="normal"><a href="#__codelineno-0-216">216</a></span>
-<span class="normal"><a href="#__codelineno-0-217">217</a></span>
-<span class="normal"><a href="#__codelineno-0-218">218</a></span>
-<span class="normal"><a href="#__codelineno-0-219">219</a></span>
-<span class="normal"><a href="#__codelineno-0-220">220</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-214"><a id="__codelineno-0-214" name="__codelineno-0-214"></a><span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Result</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ResultCollection[T]"</span><span class="p">:</span>
-</span><span id="__span-0-215"><a id="__codelineno-0-215" name="__codelineno-0-215"></a><span class="w">    </span><span class="sd">"""Merge a global Result (warnings/errors) into the collection."""</span>
-</span><span id="__span-0-216"><a id="__codelineno-0-216" name="__codelineno-0-216"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">messages</span><span class="p">)</span>
-</span><span id="__span-0-217"><a id="__codelineno-0-217" name="__codelineno-0-217"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">warnings</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">warnings</span><span class="p">)</span>
-</span><span id="__span-0-218"><a id="__codelineno-0-218" name="__codelineno-0-218"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
-</span><span id="__span-0-219"><a id="__codelineno-0-219" name="__codelineno-0-219"></a>
-</span><span id="__span-0-220"><a id="__codelineno-0-220" name="__codelineno-0-220"></a>    <span class="k">return</span> <span class="bp">self</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#oops.core.models.ResultCollection.merge--source--__codelineno-0-220">220</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.core.models.ResultCollection.merge--source--__span-0-214"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-214" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-214"></a><span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Result</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ResultCollection[T]"</span><span class="p">:</span>
+</span><span id="oops.core.models.ResultCollection.merge--source--__span-0-215"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-215" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-215"></a><span class="w">    </span><span class="sd">"""Merge a global Result (warnings/errors) into the collection."""</span>
+</span><span id="oops.core.models.ResultCollection.merge--source--__span-0-216"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-216" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-216"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">messages</span><span class="p">)</span>
+</span><span id="oops.core.models.ResultCollection.merge--source--__span-0-217"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-217" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-217"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">warnings</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">warnings</span><span class="p">)</span>
+</span><span id="oops.core.models.ResultCollection.merge--source--__span-0-218"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-218" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-218"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+</span><span id="oops.core.models.ResultCollection.merge--source--__span-0-219"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-219" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-219"></a>
+</span><span id="oops.core.models.ResultCollection.merge--source--__span-0-220"><a id="oops.core.models.ResultCollection.merge--source--__codelineno-0-220" name="oops.core.models.ResultCollection.merge--source--__codelineno-0-220"></a>    <span class="k">return</span> <span class="bp">self</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -4647,29 +4647,29 @@ filtering (via Plan.actionable) and presentation (via the presenter).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/core/models.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-312">312</a></span>
-<span class="normal"><a href="#__codelineno-0-313">313</a></span>
-<span class="normal"><a href="#__codelineno-0-314">314</a></span>
-<span class="normal"><a href="#__codelineno-0-315">315</a></span>
-<span class="normal"><a href="#__codelineno-0-316">316</a></span>
-<span class="normal"><a href="#__codelineno-0-317">317</a></span>
-<span class="normal"><a href="#__codelineno-0-318">318</a></span>
-<span class="normal"><a href="#__codelineno-0-319">319</a></span>
-<span class="normal"><a href="#__codelineno-0-320">320</a></span>
-<span class="normal"><a href="#__codelineno-0-321">321</a></span>
-<span class="normal"><a href="#__codelineno-0-322">322</a></span>
-<span class="normal"><a href="#__codelineno-0-323">323</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-312"><a id="__codelineno-0-312" name="__codelineno-0-312"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">summary</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-</span><span id="__span-0-313"><a id="__codelineno-0-313" name="__codelineno-0-313"></a><span class="w">    </span><span class="sd">"""Serialize.</span>
-</span><span id="__span-0-314"><a id="__codelineno-0-314" name="__codelineno-0-314"></a>
-</span><span id="__span-0-315"><a id="__codelineno-0-315" name="__codelineno-0-315"></a><span class="sd">    When `summary=True`, drop fields irrelevant to a compact payload</span>
-</span><span id="__span-0-316"><a id="__codelineno-0-316" name="__codelineno-0-316"></a><span class="sd">    (kind, highlight) — useful for the machine summary view.</span>
-</span><span id="__span-0-317"><a id="__codelineno-0-317" name="__codelineno-0-317"></a><span class="sd">    """</span>
-</span><span id="__span-0-318"><a id="__codelineno-0-318" name="__codelineno-0-318"></a>    <span class="n">d</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-</span><span id="__span-0-319"><a id="__codelineno-0-319" name="__codelineno-0-319"></a>    <span class="k">if</span> <span class="n">summary</span><span class="p">:</span>
-</span><span id="__span-0-320"><a id="__codelineno-0-320" name="__codelineno-0-320"></a>        <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-321"><a id="__codelineno-0-321" name="__codelineno-0-321"></a>        <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-322"><a id="__codelineno-0-322" name="__codelineno-0-322"></a>        <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"highlight"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-</span><span id="__span-0-323"><a id="__codelineno-0-323" name="__codelineno-0-323"></a>    <span class="k">return</span> <span class="n">d</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#oops.core.models.Stat.to_dict--source--__codelineno-0-323">323</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.core.models.Stat.to_dict--source--__span-0-312"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-312" name="oops.core.models.Stat.to_dict--source--__codelineno-0-312"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">summary</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-313"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-313" name="oops.core.models.Stat.to_dict--source--__codelineno-0-313"></a><span class="w">    </span><span class="sd">"""Serialize.</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-314"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-314" name="oops.core.models.Stat.to_dict--source--__codelineno-0-314"></a>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-315"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-315" name="oops.core.models.Stat.to_dict--source--__codelineno-0-315"></a><span class="sd">    When `summary=True`, drop fields irrelevant to a compact payload</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-316"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-316" name="oops.core.models.Stat.to_dict--source--__codelineno-0-316"></a><span class="sd">    (kind, highlight) — useful for the machine summary view.</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-317"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-317" name="oops.core.models.Stat.to_dict--source--__codelineno-0-317"></a><span class="sd">    """</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-318"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-318" name="oops.core.models.Stat.to_dict--source--__codelineno-0-318"></a>    <span class="n">d</span> <span class="o">=</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-319"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-319" name="oops.core.models.Stat.to_dict--source--__codelineno-0-319"></a>    <span class="k">if</span> <span class="n">summary</span><span class="p">:</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-320"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-320" name="oops.core.models.Stat.to_dict--source--__codelineno-0-320"></a>        <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-321"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-321" name="oops.core.models.Stat.to_dict--source--__codelineno-0-321"></a>        <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-322"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-322" name="oops.core.models.Stat.to_dict--source--__codelineno-0-322"></a>        <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"highlight"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="oops.core.models.Stat.to_dict--source--__span-0-323"><a id="oops.core.models.Stat.to_dict--source--__codelineno-0-323" name="oops.core.models.Stat.to_dict--source--__codelineno-0-323"></a>    <span class="k">return</span> <span class="n">d</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -4783,11 +4783,11 @@ filtering (via Plan.actionable) and presentation (via the presenter).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/oops/core/models.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-341">341</a></span>
-<span class="normal"><a href="#__codelineno-0-342">342</a></span>
-<span class="normal"><a href="#__codelineno-0-343">343</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-341"><a id="__codelineno-0-341" name="__codelineno-0-341"></a><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Stat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-342"><a id="__codelineno-0-342" name="__codelineno-0-342"></a><span class="w">    </span><span class="sd">"""Find a stat by name. Useful in templates."""</span>
-</span><span id="__span-0-343"><a id="__codelineno-0-343" name="__codelineno-0-343"></a>    <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+              <div class="language-python highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#oops.core.models.StatGroup.get--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#oops.core.models.StatGroup.get--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#oops.core.models.StatGroup.get--source--__codelineno-0-343">343</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="oops.core.models.StatGroup.get--source--__span-0-341"><a id="oops.core.models.StatGroup.get--source--__codelineno-0-341" name="oops.core.models.StatGroup.get--source--__codelineno-0-341"></a><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Stat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="oops.core.models.StatGroup.get--source--__span-0-342"><a id="oops.core.models.StatGroup.get--source--__codelineno-0-342" name="oops.core.models.StatGroup.get--source--__codelineno-0-342"></a><span class="w">    </span><span class="sd">"""Find a stat by name. Useful in templates."""</span>
+</span><span id="oops.core.models.StatGroup.get--source--__span-0-343"><a id="oops.core.models.StatGroup.get--source--__codelineno-0-343" name="oops.core.models.StatGroup.get--source--__codelineno-0-343"></a>    <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
 </span></code></pre></div></td></tr></tbody></table></div>
             </details>
     </div>
@@ -5066,10 +5066,10 @@ filtering (via Plan.actionable) and presentation (via the presenter).</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../js/timeago.min.js"></script>
       
