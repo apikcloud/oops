@@ -37,6 +37,7 @@ from oops.utils.net import parse_repository_url
 from oops.utils.render import print_warning
 from oops_engine.addons import find_addons, find_modified_addons
 from oops_engine.compat import List, NamedTuple, Optional, Tuple, Union
+from oops_engine.manifest import DEFAULT_MANIFEST_NAMES
 
 # ---------------------------------------------------------------------------
 # Path utilities
@@ -660,8 +661,12 @@ def get_addons_diff(repo: Repo, base_ref: str) -> tuple[list, list, list]:
         Tuple of (new_addons, updated_addons, removed_addons), each a sorted list
         of addon names.
     """
-    # Newly added root-level entries (new symlinks or addon folders)
-    added_files = repo.git.diff("--name-only", "--diff-filter=A", base_ref, "HEAD").splitlines()
+    # Newly added root-level entries (new symlinks or manifest files)
+    added_files = [
+        f
+        for f in repo.git.diff("--name-only", "--diff-filter=A", base_ref, "HEAD").splitlines()
+        if "/" not in f or Path(f).name in DEFAULT_MANIFEST_NAMES
+    ]
     new_addons = set(find_modified_addons(added_files))
 
     # Removed root-level entries: verify each had a manifest at base_ref
