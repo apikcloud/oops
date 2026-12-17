@@ -64,7 +64,10 @@ def _make_addon_dir(base: Path, name: str, author: str = "Acme", depends=None, w
 def test_discover_non_core_addons_classifies(tmp_path):
     _make_addon_dir(tmp_path, "custom_sale", author="Acme")
     _make_addon_dir(
-        tmp_path, "oca_partner", author="Odoo Community Association (OCA)", website="https://github.com/OCA/partner-contact"
+        tmp_path,
+        "oca_partner",
+        author="Odoo Community Association (OCA)",
+        website="https://github.com/OCA/partner-contact",
     )
     _make_addon_dir(tmp_path, "third_party_mod", author="Some Vendor")
 
@@ -500,7 +503,7 @@ def test_cli_force_strips_local_addon(tmp_path, monkeypatch):
     assert "odoo_upgrade @ git+https://github.com/odoo/upgrade-util@master" in requirements
     assert "git" in (repo_path / "packages.txt").read_text().split()
     assert (repo_path / "odoo_version.txt").read_text().strip() == "apik/odoo:19.0-20260101"
-    assert "vanilla/19.0" in [h.name for h in repo.heads]
+    assert "mig/19.0/vanilla" in [h.name for h in repo.heads]
     assert repo.is_dirty() is False
 
 
@@ -521,13 +524,13 @@ def test_cli_kb_warning_shown_before_confirmation(tmp_path, monkeypatch):
 
     assert result.exit_code != 0
     assert "Global Odoo KB not found" in result.output
-    assert "vanilla/19.0" not in [h.name for h in repo.heads]
+    assert "mig/19.0/vanilla" not in [h.name for h in repo.heads]
 
 
 def test_cli_declining_confirmation_creates_no_branch(tmp_path, monkeypatch):
     """Regression: branch creation must happen only after the user confirms —
     not while merely building/presenting the plan. Declining the "Proceed?"
-    prompt must leave the repository exactly as it was: no vanilla/<to>
+    prompt must leave the repository exactly as it was: no mig/<to>/vanilla
     branch, no stripped files, no bumped odoo_version.txt.
     """
     repo = _init_repo(tmp_path)
@@ -545,7 +548,7 @@ def test_cli_declining_confirmation_creates_no_branch(tmp_path, monkeypatch):
 
     assert result.exit_code != 0
     assert repo.active_branch.name == before_branch
-    assert "vanilla/19.0" not in [h.name for h in repo.heads]
+    assert "mig/19.0/vanilla" not in [h.name for h in repo.heads]
     assert (repo_path / "custom_mod").exists()
     assert repo.git.status("--porcelain") == before_status
 
