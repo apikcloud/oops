@@ -641,3 +641,32 @@ def test_task_round_trip(tmp_path):
     path = tmp_path / "plan.yml"
     save_plan(path, plan)
     assert load_plan(path).modules["sale_custom"].task == "1234"
+
+
+# ---------------------------------------------------------------------------
+# Output formats — json enrichment and html report
+# ---------------------------------------------------------------------------
+
+
+def test_plan_json_exposes_branches(tmp_path):
+    _write_state(tmp_path)
+    out = tmp_path / "plan.json"
+    with _mock_repo(tmp_path):
+        result = CliRunner().invoke(main, ["--format", "json", "--output-path", str(out)])
+    assert result.exit_code == 0, result.output
+    data = json.loads(out.read_text())
+    assert data["migration"]["to"] == "19.0"
+    assert data["migration"]["pull_branch"] == "mig/19.0/pull"
+    assert data["modules"]["custom_sale"]["resolved_branch"] == "mig/19.0/custom_sale"
+
+
+def test_plan_html_format(tmp_path):
+    _write_state(tmp_path)
+    out = tmp_path / "plan.html"
+    with _mock_repo(tmp_path):
+        result = CliRunner().invoke(main, ["--format", "html", "--output-path", str(out)])
+    assert result.exit_code == 0, result.output
+    content = out.read_text()
+    assert "window.OOPS" in content
+    assert '"upgrade plan"' in content
+    assert "Upgrade plan" in content  # view title, from the bundled UI

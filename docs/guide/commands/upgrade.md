@@ -134,6 +134,19 @@ Emit JSON for downstream tooling:
 oops upgrade --token $GH_TOKEN plan --format json
 ```
 
+Open an HTML report of the plan in the browser (modules with action,
+priority, branch, task, group and tools; sortable and filterable):
+
+```bash
+oops upgrade --token $GH_TOKEN plan --format html
+```
+
+Write the HTML report to a file instead of a temp file:
+
+```bash
+oops upgrade --token $GH_TOKEN plan --format html --output-path plan.html
+```
+
 **Branch naming:**
 
 Branch names are set in the `migration` section of `.oops/upgrade/plan.yml`

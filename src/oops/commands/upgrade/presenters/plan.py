@@ -72,10 +72,7 @@ class PlanPresenter(SimplePresenter[dict]):
         is_first = data.get("is_first_run", False)
         if result.ok:
             action_word = "seeded" if is_first else "reconciled"
-            msg = (
-                f"plan.yml {action_word} — {metrics['total']} modules, "
-                f"{metrics['review']} need review"
-            )
+            msg = f"plan.yml {action_word} — {metrics['total']} modules, {metrics['review']} need review"
         else:
             msg = f"plan.yml NOT written — {len(result.errors)} error(s)"
 
@@ -93,6 +90,7 @@ class PlanPresenter(SimplePresenter[dict]):
         modules: dict[str, ModulePlan] = data["modules"]
         return {
             "plan_path": data["plan_path"],
+            "migration": data.get("migration", {}),
             "metrics": data["metrics"],
             "is_first_run": data.get("is_first_run", False),
             "modules": {
@@ -101,8 +99,19 @@ class PlanPresenter(SimplePresenter[dict]):
                     "origin": {
                         "kind": mp.origin.kind,
                         "repo": mp.origin.repo,
-                    } if mp.origin else None,
+                    }
+                    if mp.origin
+                    else None,
                     "review": mp.review,
+                    "level": mp.level,
+                    "group": mp.group,
+                    "task": mp.task,
+                    "rename": mp.rename,
+                    "reason": mp.reason,
+                    "priority": mp.priority or mp.calculated_priority,
+                    "depends_on": mp.depends_on,
+                    "resolved_branch": mp.resolved_branch,
+                    "resolved_tools": mp.resolved_tools,
                 }
                 for name, mp in modules.items()
             },

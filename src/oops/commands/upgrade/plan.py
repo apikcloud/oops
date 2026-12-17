@@ -41,6 +41,7 @@ from oops.output.formatters import (
     JsonFormatter,
     OutputFormatter,
     SimpleSummaryConsoleFormatter,
+    SpaReportFormatter,
 )
 from oops.services.git import require_repository
 from oops.services.github import check_upstream_graphql
@@ -63,6 +64,7 @@ from .common import (
     calculate_priority,
     compute_descendant_counts,
     get_dest_branch,
+    get_pull_branch,
     load_plan,
     load_state,
     resolve_branch,
@@ -73,6 +75,7 @@ from .common import (
 FORMATTERS: FormatterRegistry = {
     "text": SimpleSummaryConsoleFormatter,
     "json": JsonFormatter,
+    "html": SpaReportFormatter,
 }
 
 
@@ -80,7 +83,7 @@ FORMATTERS: FormatterRegistry = {
 @click.option(
     "--format",
     "output_format",
-    type=click.Choice(["text", "json"]),
+    type=click.Choice(["text", "json", "html"]),
     default="text",
     show_default=True,
 )
@@ -158,6 +161,12 @@ def main(ctx, output_format, output_path):
     result.data = {
         "cmd": "Upgrade plan",
         "plan_path": str(plan_path),
+        "migration": {
+            "from": new_plan.migration.get("from"),
+            "to": new_plan.migration.get("to"),
+            "dest_branch": get_dest_branch(new_plan.migration),
+            "pull_branch": get_pull_branch(new_plan.migration),
+        },
         "modules": modules,
         "metrics": metrics,
         "is_first_run": existing_plan is None,
