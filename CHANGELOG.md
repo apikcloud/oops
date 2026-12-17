@@ -10,11 +10,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.5.0] - 2026-12-17
+
+### Added
+
+- New optional `classification` config section to force the class (`custom`, `oca`, `third-party`) of specific addons by exact name or glob; overrides automatic detection, exact names beat globs
 
 ### Fixed
 
 - `oops release create`: Error selecting between installation and update for addons if new file in addons.
+- `oops upgrade vanilla`: `--branch` help now shows the actual default branch name `mig/<to_version>/vanilla`
 
 ## [1.4.0] - 2026-10-05
 

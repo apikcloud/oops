@@ -9,6 +9,21 @@ This page summarises what's new, improved, or fixed in each version of `oops`.
 
 ---
 
+## [1.5.0] - 2026-12-17
+
+More control over how your addons are classified, plus a couple of fixes. 🎉
+
+### ✨ What's new
+
+- **Classification overrides**: a new optional `classification` section in `.oops.yaml` lets you mark specific addons (or whole families with patterns like `legacy_*`) as `custom`, `oca` or `third-party` when automatic detection gets it wrong. Rebuild the KB with `oops addons analyze --refresh` after changing it.
+
+### 🐛 Fixes
+
+- `oops release create` now correctly tells apart addons to install from addons to update when an addon gains new files.
+- `oops upgrade vanilla --help` now shows the right default branch name.
+
+---
+
 ## [1.4.0] - 2026-10-05
 
 A release that makes `oops` easy to drive from scripts and AI agents, plus a cleaner `oops upgrade vanilla`. 🎉
