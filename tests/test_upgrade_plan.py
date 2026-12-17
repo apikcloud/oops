@@ -305,7 +305,7 @@ def test_plan_seed_migration_keys(tmp_path):
     data = yaml.safe_load((tmp_path / ".oops" / "upgrade" / "plan.yml").read_text())
     mig = data["migration"]
     assert mig["dest_branch"] == "main"
-    assert mig["branch_template"] == "upgrade/19.0/{module}"
+    assert mig["branch_template"] == "mig/19.0/{module}"
     assert "target_branch" not in mig
     assert "strategy" not in mig
 
@@ -629,7 +629,7 @@ def test_resolve_branch_uses_task():
 def test_resolve_branch_without_task_falls_back_to_default():
     migration = {"to": "19.0", "branch_template": "{task}-{module}"}
     mp = ModulePlan(name="sale_custom")
-    assert resolve_branch(mp, migration, {}) == "upgrade/19.0/sale_custom"
+    assert resolve_branch(mp, migration, {}) == "mig/19.0/sale_custom"
 
 
 def test_task_round_trip(tmp_path):

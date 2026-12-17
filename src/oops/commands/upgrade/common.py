@@ -91,7 +91,7 @@ STATE_FILE = ARTIFACT_DIR / "state.yml"
 PLAN_FILE = ARTIFACT_DIR / "plan.yml"
 STATUS_FILE = ARTIFACT_DIR / "status.yml"
 
-DEFAULT_BRANCH_TEMPLATE = "upgrade/{to}/{module}"
+DEFAULT_BRANCH_TEMPLATE = "mig/{to}/{module}"
 
 
 def artifact_path(repo_path: Path, name: Path) -> Path:
@@ -601,4 +601,4 @@ def get_pull_branch(migration: dict) -> str:
     if raw:
         return raw
     to = migration.get("to", "XX")
-    return f"upgrade/{to}/pull"
+    return f"mig/{to}/pull"
