@@ -430,3 +430,41 @@ class TestDetectReadme:
 
         r = detect_readme(self._mod(tmp_path))
         assert r == {"present": False, "format": None, "path": None, "content": None}
+
+
+class TestGetAddonsDiff:
+    """get_addons_diff must install only new addons and update the rest."""
+
+    @staticmethod
+    def _addon(base, name):
+        (base / name).mkdir(parents=True, exist_ok=True)
+        (base / name / "__manifest__.py").write_text(f"{{'name': '{name}'}}")
+
+    @staticmethod
+    def _commit(repo, msg):
+        repo.git.add(A=True)
+        repo.index.commit(msg)
+
+    def test_new_file_in_existing_addon_is_an_update(self, tmp_path, monkeypatch) -> None:
+        from git import Repo
+        from oops.io.file import get_addons_diff
+
+        repo = Repo.init(tmp_path)
+        self._addon(tmp_path, "edited")
+        self._addon(tmp_path, "grown")
+        self._addon(tmp_path / ".third-party" / "repo", "linked")
+        self._commit(repo, "base")
+
+        (tmp_path / "edited" / "__manifest__.py").write_text("{'name': 'edited', 'version': '2'}")
+        (tmp_path / "grown" / "models").mkdir()
+        (tmp_path / "grown" / "models" / "new.py").write_text("x = 1\n")
+        self._addon(tmp_path, "brand_new")
+        (tmp_path / "linked").symlink_to(".third-party/repo/linked")
+        self._commit(repo, "change")
+
+        monkeypatch.chdir(tmp_path)  # find_modified_addons resolves paths from the cwd
+        new, updated, removed = get_addons_diff(repo, "HEAD~1")
+
+        assert new == ["brand_new", "linked"]
+        assert updated == ["edited", "grown"]
+        assert removed == []
