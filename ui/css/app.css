@@ -2088,3 +2088,9 @@ footer {
 .upgrade-version.from { color: var(--text-muted); }
 .upgrade-version.to   { color: var(--ok); }
 .upgrade-arrow        { color: var(--text-muted); font-weight: 400; }
+
+/* Upgrade plan actions */
+.badge.action-pull    { color: var(--ok);      border: 1px solid var(--ok); }
+.badge.action-port    { color: var(--warning); border: 1px solid var(--warning); }
+.badge.action-drop    { color: var(--danger);  border: 1px solid var(--danger); }
+.badge.action-missing { color: var(--danger);  border: 1px dashed var(--danger); }

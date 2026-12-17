@@ -22,6 +22,7 @@ from oops.commands.upgrade.common import (
     _guess_action,
     _needs_review,
     load_plan,
+    resolve_branch,
     save_plan,
     save_state,
 )
@@ -40,7 +41,8 @@ def _write_state(repo_path: Path, from_v="18.0", to_v="19.0", modules=None) -> P
         source_ref=from_v,
         from_version=from_v,
         to_version=to_v,
-        modules=modules or {
+        modules=modules
+        or {
             "custom_sale": ModuleState(
                 name="custom_sale",
                 origin=Origin(kind="custom"),
@@ -263,13 +265,16 @@ def test_plan_flags_disappeared_module(tmp_path):
     with _mock_repo(tmp_path):
         CliRunner().invoke(main, [])
 
-    _write_state(tmp_path, modules={
-        "custom_sale": ModuleState(
-            name="custom_sale",
-            origin=Origin(kind="custom"),
-            depends_on=[],
-        ),
-    })
+    _write_state(
+        tmp_path,
+        modules={
+            "custom_sale": ModuleState(
+                name="custom_sale",
+                origin=Origin(kind="custom"),
+                depends_on=[],
+            ),
+        },
+    )
 
     with _mock_repo(tmp_path):
         result = CliRunner().invoke(main, [])
@@ -300,7 +305,7 @@ def test_plan_seed_migration_keys(tmp_path):
     data = yaml.safe_load((tmp_path / ".oops" / "upgrade" / "plan.yml").read_text())
     mig = data["migration"]
     assert mig["dest_branch"] == "main"
-    assert mig["branch_template"] == "upgrade/19.0/{module}"
+    assert mig["branch_template"] == "mig/19.0/{module}"
     assert "target_branch" not in mig
     assert "strategy" not in mig
 
@@ -608,3 +613,60 @@ def test_plan_ghost_enrichment_integration(tmp_path):
     assert data["modules"]["unknown_mod"].get("action") is None
     # warning about unknown_mod is in output
     assert "unknown_mod" in result.output
+
+
+# ---------------------------------------------------------------------------
+# resolve_branch — {task} placeholder
+# ---------------------------------------------------------------------------
+
+
+def test_resolve_branch_uses_task():
+    migration = {"to": "19.0", "branch_template": "{task}-{module}"}
+    mp = ModulePlan(name="sale_custom", task="1234")
+    assert resolve_branch(mp, migration, {}) == "1234-sale_custom"
+
+
+def test_resolve_branch_without_task_falls_back_to_default():
+    migration = {"to": "19.0", "branch_template": "{task}-{module}"}
+    mp = ModulePlan(name="sale_custom")
+    assert resolve_branch(mp, migration, {}) == "mig/19.0/sale_custom"
+
+
+def test_task_round_trip(tmp_path):
+    plan = MigrationPlan(
+        version=1,
+        migration={"to": "19.0"},
+        modules={"sale_custom": ModulePlan(name="sale_custom", action="port", task="1234")},
+    )
+    path = tmp_path / "plan.yml"
+    save_plan(path, plan)
+    assert load_plan(path).modules["sale_custom"].task == "1234"
+
+
+# ---------------------------------------------------------------------------
+# Output formats — json enrichment and html report
+# ---------------------------------------------------------------------------
+
+
+def test_plan_json_exposes_branches(tmp_path):
+    _write_state(tmp_path)
+    out = tmp_path / "plan.json"
+    with _mock_repo(tmp_path):
+        result = CliRunner().invoke(main, ["--format", "json", "--output-path", str(out)])
+    assert result.exit_code == 0, result.output
+    data = json.loads(out.read_text())
+    assert data["migration"]["to"] == "19.0"
+    assert data["migration"]["pull_branch"] == "mig/19.0/pull"
+    assert data["modules"]["custom_sale"]["resolved_branch"] == "mig/19.0/custom_sale"
+
+
+def test_plan_html_format(tmp_path):
+    _write_state(tmp_path)
+    out = tmp_path / "plan.html"
+    with _mock_repo(tmp_path):
+        result = CliRunner().invoke(main, ["--format", "html", "--output-path", str(out)])
+    assert result.exit_code == 0, result.output
+    content = out.read_text()
+    assert "window.OOPS" in content
+    assert '"upgrade plan"' in content
+    assert "Upgrade plan" in content  # view title, from the bundled UI
