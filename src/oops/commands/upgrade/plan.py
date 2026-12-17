@@ -49,6 +49,7 @@ from oops.utils.render import warn_experimental
 from oops_engine.compat import Optional
 
 from .common import (
+    DEFAULT_BRANCH_TEMPLATE,
     PLAN_FILE,
     STATE_FILE,
     MigrationPlan,
@@ -200,7 +201,7 @@ def _seed_plan(state: State) -> MigrationPlan:
             "to": state.to_version,
             "source_ref": state.source_ref,
             "dest_branch": "main",
-            "branch_template": f"upgrade/{state.to_version}/{{module}}",
+            "branch_template": DEFAULT_BRANCH_TEMPLATE.replace("{to}", state.to_version),
         },
         modules=modules,
     )
@@ -255,6 +256,7 @@ def _reconcile_plan(prev: MigrationPlan, state: State, outer: "Result[None]") ->
                 review=review,
                 pr=p.pr,
                 repo=p.repo,
+                task=p.task,
             )
         else:
             # New module in state, not yet in the plan.
@@ -295,6 +297,7 @@ def _reconcile_plan(prev: MigrationPlan, state: State, outer: "Result[None]") ->
                 review=True,
                 pr=p.pr,
                 repo=p.repo,
+                task=p.task,
             )
 
     migration = dict(prev.migration)
