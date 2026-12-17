@@ -698,7 +698,7 @@ def sync_project_files(repo_path: Path, dry_run: bool = False) -> "list[str]":
     default=None,
     help="Target Odoo version (e.g. 19.0). Required — the vanilla base is built on the destination version.",
 )
-@click.option("--branch", "branch_name", default=None, help="Branch to create (default: vanilla/<to_version>).")
+@click.option("--branch", "branch_name", default=None, help="Branch to create (default: mig/<to_version>/vanilla).")
 @click.option("--dry-run", is_flag=True, help="Show what would happen, no git changes.")
 @click.option("--no-commit", is_flag=True, help="Strip and generate the script, but do not commit.")
 @click.option("-f", "--force", is_flag=True, help="Apply without prompting.")
