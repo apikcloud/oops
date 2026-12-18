@@ -1,4 +1,7 @@
-import type { Payload, FieldNode, MethodNode, ModelNode, Structure } from "../types";
+import type {
+  Payload, FieldNode, MethodNode, ModelNode, Structure,
+  InventoryNode, ModuleNode, NodeTotals,
+} from "../types";
 import type { Source } from "../source";
 import {
   el, fmt, humanize, badge, numCell, tableWrap,
@@ -9,6 +12,10 @@ import { manifestGrid }   from "../components/manifestGrid";
 import { fieldsTable }    from "../components/fieldsTable";
 import { methodsTable }   from "../components/methodsTable";
 import { domainProfile }  from "../components/domainProfile";
+import {
+  aggregate, addonsTable, locSum, statCards, summaryCharts,
+  type SummaryRow,
+} from "../components/summary";
 
 // ---------------------------------------------------------------------------
 // Analyze-specific types (flat payload, no models_by_bare)
@@ -49,6 +56,10 @@ interface AnalyzeModelNode extends ModelNode {
 
 interface AnalyzeModuleEntry {
   module: string;
+  node?: ModuleNode;
+  /** Project inventory row (classification, version, submodule, loc); absent
+   *  when the addon is not at the project root. */
+  inventory?: InventoryNode;
   manifest?: Record<string, unknown>;
   readme?: { present?: boolean; format?: string; path?: string; content?: string };
   depends?: string[];
@@ -67,6 +78,7 @@ interface AnalyzeModuleEntry {
 interface AnalyzePayload {
   modules: AnalyzeModuleEntry[];
   warnings?: string[];
+  node_totals?: NodeTotals;
   metadata: Payload["metadata"];
 }
 
@@ -92,9 +104,75 @@ export function viewAnalyze(root: HTMLElement, payload: Payload, _source: Source
     ]));
   }
 
+  if (modules.length > 1) {
+    root.appendChild(_renderSummary(modules, p.node_totals));
+    root.appendChild(el("h2", {}, "Modules"));
+  }
+
   for (const mod of modules) {
     root.appendChild(_renderModule(mod));
   }
+}
+
+// ---------------------------------------------------------------------------
+// Cross-module summary (same building blocks as `project serve` / dashboard)
+// ---------------------------------------------------------------------------
+
+/** Anchor id of a module section, targeted by the summary table links. */
+const _moduleAnchor = (name: string) => "module-" + name;
+
+/** Inventory classification first; KB origin (underscore vocabulary) as fallback. */
+function _classification(mod: AnalyzeModuleEntry): string {
+  const cls = mod.inventory?.classification;
+  if (cls) return cls;
+  const origin = mod.node?.origin;
+  if (!origin) return "unknown";
+  return origin === "third_party" ? "third-party" : origin;
+}
+
+function _renderSummary(modules: AnalyzeModuleEntry[], totals?: NodeTotals): HTMLElement {
+  const wrap = el("div", { class: "analyze-summary" });
+
+  const rows: SummaryRow[] = modules.map((mod) => {
+    const mfst = mod.manifest ?? {};
+    const loc = mod.inventory?.loc ?? mod.loc ?? {};
+    return {
+      name: mod.module,
+      href: "#" + _moduleAnchor(mod.module),
+      summary: mfst["summary"] ? String(mfst["summary"]) : null,
+      classification: _classification(mod),
+      version: mod.inventory?.version ?? (mfst["version"] as string | undefined) ?? null,
+      submodule: mod.inventory?.submodule || null,
+      loadIndex: mod.node?.load_index ?? null,
+      loc,
+      locTotal: locSum(loc),
+      searchText: String(mfst["author"] ?? ""),
+    };
+  });
+  const { byClass, locTotals, totalLoc } = aggregate(rows);
+
+  const groups = [];
+  if (totals) {
+    groups.push({ label: "Nodes", rows: [
+      ["Models", totals.models, false], ["Fields", totals.fields, false],
+      ["Methods", totals.methods, false], ["Views", totals.views, false],
+      ["Total", totals.total, true],
+    ] as Array<[string, number, boolean]> });
+  }
+  groups.push({ label: "Classification", rows: [
+    ["Custom", byClass["custom"] ?? 0, false], ["OCA", byClass["oca"] ?? 0, false],
+    ["Third-party", byClass["third-party"] ?? 0, false], ["Total", modules.length, true],
+  ] as Array<[string, number, boolean]> });
+  groups.push({ label: "Lines of code", rows: [
+    ["Python", locTotals.python, false], ["XML", locTotals.xml, false],
+    ["JavaScript", locTotals.javascript, false], ["Docs", locTotals.docs, false],
+    ["Total", totalLoc, true],
+  ] as Array<[string, number, boolean]> });
+
+  wrap.appendChild(statCards(groups));
+  wrap.appendChild(summaryCharts(byClass, locTotals, modules.length));
+  wrap.appendChild(addonsTable(rows, ["version", "load"], "Summary"));
+  return wrap;
 }
 
 // ---------------------------------------------------------------------------
@@ -102,7 +180,7 @@ export function viewAnalyze(root: HTMLElement, payload: Payload, _source: Source
 // ---------------------------------------------------------------------------
 
 function _renderModule(mod: AnalyzeModuleEntry): HTMLElement {
-  const section = el("section", { class: "module" });
+  const section = el("section", { class: "module", id: _moduleAnchor(mod.module) });
   const mfst    = mod.manifest ?? {};
   const version = mfst["version"] as string | undefined;
 

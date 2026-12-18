@@ -6,7 +6,8 @@
 """Output sinks: where formatter content goes.
 
 The formatter produces a string. This module decides where that string
-lands (stdout, given path, or temp file with browser).
+lands (stdout, given path, or temp file with browser). Formats with a
+converter (pdf) turn the string into a binary file instead of writing it.
 
 Each format declares its own policy (default sink, suffix, browser).
 """
@@ -22,7 +23,8 @@ from pathlib import Path
 import click
 from oops.output.base import OutputFormatter
 from oops.output.layout import Output
-from oops_engine.compat import Literal, Optional
+from oops.output.pdf import html_to_pdf
+from oops_engine.compat import Callable, Literal, Optional
 
 DefaultSink = Literal["stdout", "tempfile"]
 
@@ -38,18 +40,30 @@ class SinkPolicy:
         suffix: file extension used for temp files and reported paths.
         open_browser: open the file in the default browser when written
             to a temp file. Ignored when `output_path` is provided.
+        converter: when set, called as ``converter(content, path)`` to
+            produce the file instead of writing `content` as text.
     """
 
     default: DefaultSink
     suffix: str
     open_browser: bool = False
+    converter: Optional[Callable[[str, Path], None]] = None
 
 
 SINK_POLICIES: dict[str, SinkPolicy] = {
     "json": SinkPolicy(default="stdout", suffix=".json", open_browser=False),
     "html": SinkPolicy(default="tempfile", suffix=".html", open_browser=True),
     "csv": SinkPolicy(default="stdout", suffix=".csv", open_browser=False),
+    # The formatter renders the HTML report; the converter prints it to PDF.
+    "pdf": SinkPolicy(default="tempfile", suffix=".pdf", open_browser=True, converter=html_to_pdf),
 }
+
+
+def _write_file(content: str, path: Path, policy: SinkPolicy) -> None:
+    if policy.converter is not None:
+        policy.converter(content, path)
+    else:
+        path.write_text(content, encoding="utf-8")
 
 
 def write_output(
@@ -74,7 +88,7 @@ def write_output(
 
     # Explicit path always wins, regardless of the format's default sink.
     if output_path is not None:
-        output_path.write_text(content, encoding="utf-8")
+        _write_file(content, output_path, policy)
         return output_path
 
     if policy.default == "stdout":
@@ -85,7 +99,7 @@ def write_output(
     fd, tmp = tempfile.mkstemp(suffix=policy.suffix)
     os.close(fd)
     path = Path(tmp)
-    path.write_text(content, encoding="utf-8")
+    _write_file(content, path, policy)
 
     if policy.open_browser:
         webbrowser.open(path.as_uri())
@@ -106,4 +120,3 @@ def deliver(
         path = write_output(content, output_format, output_path)
         if path is not None:
             click.echo(f"Report written to {path}", err=True)
-

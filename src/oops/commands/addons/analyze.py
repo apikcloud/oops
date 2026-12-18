@@ -38,12 +38,13 @@ from oops.output.formatters import (
     SpaReportFormatter,
     SummaryConsoleFormatter,
 )
+from oops.output.pdf import require_chrome
 from oops.output.sinks import deliver
 from oops.services.git import require_repository
 from oops.services.kb import discover_project_addons, set_kb_metadata
 from oops.services.loc import get_addon_loc_cached
 from oops.services.project import require_project
-from oops.services.project_pipeline import build_inventory
+from oops.services.project_pipeline import attach_inventory, build_inventory
 from oops_engine.build import build_project_kb, compute_root_drift, is_project_kb_stale, odoo_core_repo_id
 from oops_engine.identity import local_repo_id
 from oops_engine.models import ModuleSummary
@@ -58,6 +59,8 @@ FORMATTERS: FormatterRegistry = {
     "text": SummaryConsoleFormatter,
     "json": JsonFormatter,
     "html": SpaReportFormatter,
+    # Same HTML report, printed to PDF by a local headless browser (sinks).
+    "pdf": SpaReportFormatter,
 }
 
 
@@ -97,17 +100,20 @@ class AnalysisRun:
 @click.option(
     "--format",
     "output_format",
-    type=click.Choice(["text", "json", "html"]),
+    type=click.Choice(["text", "json", "html", "pdf"]),
     default="text",
     show_default=True,
-    help="Output format. 'json' is suited for downstream LLM agent consumption.",
+    help=(
+        "Output format. 'json' is suited for downstream LLM agent consumption. "
+        "'pdf' prints the HTML report with a local Chrome/Chromium/Edge (headless)."
+    ),
 )
 @click.option(
     "--output-path",
     "output_path",
     type=click.Path(dir_okay=False, path_type=Path),
     default=None,
-    help="Write the output to this path instead of stdout (json) or a temp file (html).",
+    help="Write the output to this path instead of stdout (json) or a temp file (html, pdf).",
 )
 @click.option(
     "--no-cache",
@@ -142,12 +148,16 @@ def main(  # noqa: C901, PLR0912, PLR0915
     if not analyze_all and not module_paths:
         raise click.UsageError("Pass MODULE_PATHS or use --all.")
 
+    if output_format == "pdf":
+        require_chrome()  # fail fast, before the (long) analysis
+
     metadata = get_metadata()
 
     formatter: OutputFormatter = FORMATTERS[output_format]()
     json_mode = output_format == "json"
 
     local_repo, repo_path = require_repository()
+    inventory: dict[str, dict] | None = None
     if analyze_all:
         # show_all=False: root-level addons only (symlinked/local at the repo
         # root — i.e. actually part of the project). Unlike `addons list
@@ -168,6 +178,14 @@ def main(  # noqa: C901, PLR0912, PLR0915
     output = AnalyzePresenter(installed=run.installed, load_order=run.load_order).prepare(
         results, target=formatter.target, metadata=metadata
     )
+    if output_format in ("html", "pdf"):
+        # The HTML report renders the same summary as `project serve` (stat
+        # cards, classification donut, LoC chart, addons table), which needs
+        # the inventory classification. Root-level addons only: anything else
+        # falls back to the KB origin client-side. JSON output is unchanged.
+        if inventory is None:
+            inventory = build_inventory(local_repo, repo_path, show_all=False, names=())
+        attach_inventory(output.unwrap["modules"], inventory)
     deliver(formatter, output, output_format, output_path)
 
 

@@ -61,3 +61,13 @@ class TestBuildInventory:
             inventory = build_inventory(MagicMock(), tmp_path, show_all=False, names=("OCA/repo_a",))
 
         assert set(inventory) == {"a"}
+
+
+def test_attach_inventory_sets_row_or_empty_dict():
+    from oops.services.project_pipeline import attach_inventory
+
+    modules = [{"module": "acme_sale"}, {"module": "acme_stock"}]
+    row = {"module": "acme_sale", "classification": "custom"}
+    attach_inventory(modules, {"acme_sale": row})
+    assert modules[0]["inventory"] == row
+    assert modules[1]["inventory"] == {}

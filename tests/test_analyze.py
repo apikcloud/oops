@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import re
 import textwrap
 from contextlib import contextmanager
 from pathlib import Path
@@ -654,7 +655,9 @@ class TestAnalyzeSchemaV2:
             manifest={"name": "My Module", "depends": ["base"]},
         )
         out_path = tmp_path / "out.html"
-        with _mock_analyze(tmp_path, db_path):
+        with _mock_analyze(tmp_path, db_path), patch(
+            "oops.commands.addons.analyze.build_inventory", return_value={}
+        ):
             result = CliRunner().invoke(
                 main, ["--format", "html", "--output-path", str(out_path), str(module_path)]
             )
@@ -662,6 +665,48 @@ class TestAnalyzeSchemaV2:
         content = out_path.read_text(encoding="utf-8")
         assert "<html" in content
         assert "window.OOPS" in content
+
+    def test_html_payload_carries_inventory(self, tmp_path: Path) -> None:
+        """The HTML report attaches the project inventory so the summary charts
+        use the same classification as `project serve`; modules outside the
+        inventory get an empty dict (client falls back to node.origin)."""
+        db_path = tmp_path / "kb.db"
+        _make_kb(db_path)
+        mod_a = _make_module_full(tmp_path, "mod_a", manifest={"name": "A", "depends": ["base"]})
+        mod_b = _make_module_full(tmp_path, "mod_b", manifest={"name": "B", "depends": ["base"]})
+        row = {"module": "mod_a", "classification": "custom", "version": "17.0.1.0.0"}
+        out_path = tmp_path / "out.html"
+        with _mock_analyze(tmp_path, db_path), patch(
+            "oops.commands.addons.analyze.build_inventory", return_value={"mod_a": row}
+        ) as inv:
+            result = CliRunner().invoke(
+                main, ["--format", "html", "--output-path", str(out_path), str(mod_a), str(mod_b)]
+            )
+        assert result.exit_code == 0, result.output
+        inv.assert_called_once()
+        payload = _extract_oops_payload(out_path.read_text(encoding="utf-8"))
+        by_name = {m["module"]: m for m in payload["modules"]}
+        assert by_name["mod_a"]["inventory"] == row
+        assert by_name["mod_b"]["inventory"] == {}
+        assert payload["node_totals"]["modules"] == 2
+
+    def test_json_payload_has_no_inventory(self, tmp_path: Path) -> None:
+        """Inventory enrichment is HTML-only: the JSON agent contract is unchanged."""
+        db_path = tmp_path / "kb.db"
+        _make_kb(db_path)
+        module_path = _make_module_full(tmp_path, "my_module", manifest={"name": "M", "depends": ["base"]})
+        with _mock_analyze(tmp_path, db_path), patch("oops.commands.addons.analyze.build_inventory") as inv:
+            result = CliRunner().invoke(main, ["--format", "json", str(module_path)])
+        assert result.exit_code == 0, result.output
+        inv.assert_not_called()
+        assert "inventory" not in json.loads(result.output)["modules"][0]
+
+
+def _extract_oops_payload(html: str) -> dict:
+    """Return the frozen ``window.OOPS`` payload embedded by build_report()."""
+    match = re.search(r"<script>window\.OOPS = (\{\n.*?\});</script>", html, re.DOTALL)
+    assert match, "window.OOPS payload not found"
+    return json.loads(match.group(1))
 
 
 # ---------------------------------------------------------------------------
