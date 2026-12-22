@@ -9,6 +9,25 @@ This page summarises what's new, improved, or fixed in each version of `oops`.
 
 ---
 
+## [1.6.0] - 2026-12-22
+
+Migration plans are now easier to share and to link with your task tracker. 🎉
+
+### ⚠️ Heads up
+
+- Default migration branches now start with `mig/` instead of `upgrade/`. If you have a migration in progress and never set `pull_branch`, add `pull_branch: "upgrade/<version>/pull"` to the `migration` section of `.oops/upgrade/plan.yml` to keep using your current pull branch.
+
+### ✨ What's new
+
+- **Migration plan as a web page**: `oops upgrade plan --format html` opens a report you can sort, filter and search, or save to a file with `--output-path`.
+- **Task numbers in branch names**: give a module a `task` in `plan.yml` and use `{task}` in `branch_template` to get branches like `1234-sale_custom`.
+
+### 🔄 Improvements
+
+- `oops upgrade plan --format json` now includes branches, priorities, tasks and groups for each module.
+
+---
+
 ## [1.5.0] - 2026-12-17
 
 More control over how your addons are classified, plus a couple of fixes. 🎉

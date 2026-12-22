@@ -10,6 +10,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-22
+
+### Added
+
+- `oops upgrade plan`: new per-module `task` field in `plan.yml`, usable as `{task}` in `branch_template` (e.g. `{task}-{module}`); modules without a task fall back to `mig/{to}/{module}`
+- `oops upgrade plan --format html`: sortable and filterable HTML report of the plan (action, priority, branch, task, group, origin, tools), written to a file with `--output-path`
+- `oops upgrade plan --format json`: new `migration` object (versions, destination and pull branches) and per-module `level`, `group`, `task`, `rename`, `reason`, `priority`, `depends_on`, `resolved_branch` and `resolved_tools`
+
+### Changed
+
+- `oops upgrade`: default migration branches now use the `mig/` prefix instead of `upgrade/` (`mig/{to}/{module}` and `mig/{to}/pull`). Existing plans keep their `branch_template`, but a plan without an explicit `pull_branch` now resolves to `mig/{to}/pull`
+
+### Documentation
+
+- Branch naming rules and HTML report usage for `oops upgrade plan`
+
 ## [1.5.0] - 2026-12-17
 
 ### Added
