@@ -643,6 +643,29 @@ def test_task_round_trip(tmp_path):
     assert load_plan(path).modules["sale_custom"].task == "1234"
 
 
+def test_plan_rerun_preserves_task(tmp_path):
+    """Task IDs survive a re-run, including for a module gone from the state."""
+    _write_state(tmp_path)
+    plan_path = tmp_path / ".oops" / "upgrade" / "plan.yml"
+    with _mock_repo(tmp_path):
+        assert CliRunner().invoke(main, []).exit_code == 0
+
+        data = yaml.safe_load(plan_path.read_text())
+        data["migration"]["branch_template"] = "{task}-{module}"
+        data["modules"]["custom_sale"]["task"] = "1234"
+        data["modules"]["oca_partner"]["task"] = "5678"
+        plan_path.write_text(yaml.safe_dump(data))
+
+        # oca_partner disappears from the state.
+        _write_state(tmp_path, modules={"custom_sale": ModuleState(name="custom_sale", origin=Origin(kind="custom"))})
+        assert CliRunner().invoke(main, []).exit_code == 0
+
+    modules = load_plan(plan_path).modules
+    assert modules["custom_sale"].task == "1234"
+    assert modules["custom_sale"].resolved_branch == "1234-custom_sale"
+    assert modules["oca_partner"].task == "5678"
+
+
 # ---------------------------------------------------------------------------
 # Output formats — json enrichment and html report
 # ---------------------------------------------------------------------------
