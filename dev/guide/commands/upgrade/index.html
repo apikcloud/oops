@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3304,7 +3304,7 @@ module fails the invariant "exactly one action".</p>
 <tbody>
 <tr>
 <td><code>--format</code></td>
-<td>choice (<code>text</code> | <code>json</code>)</td>
+<td>choice (<code>text</code> | <code>json</code> | <code>html</code>)</td>
 <td>N/A</td>
 <td><code>text</code></td>
 </tr>
@@ -3337,6 +3337,42 @@ notice between releases. The same warning is printed at runtime.</p>
 <p>Emit JSON for downstream tooling:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>plan<span class="w"> </span>--format<span class="w"> </span>json
 </span></code></pre></div>
+<p>Open an HTML report of the plan in the browser (modules with action,
+priority, branch, task, group and tools; sortable and filterable):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>plan<span class="w"> </span>--format<span class="w"> </span>html
+</span></code></pre></div>
+<p>Write the HTML report to a file instead of a temp file:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>plan<span class="w"> </span>--format<span class="w"> </span>html<span class="w"> </span>--output-path<span class="w"> </span>plan.html
+</span></code></pre></div>
+<p><strong>Branch naming:</strong></p>
+<p>Branch names are set in the <code>migration</code> section of <code>.oops/upgrade/plan.yml</code>
+and resolved into each module's <code>resolved_branch</code> on every <code>plan</code> run:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">migration</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s">"19.0"</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">dest_branch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span><span class="w">                    </span><span class="c1"># base branch of the migration</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">branch_template</span><span class="p">:</span><span class="w"> </span><span class="s">"{task}-{module}"</span><span class="w">   </span><span class="c1"># one branch per ported module</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">pull_branch</span><span class="p">:</span><span class="w"> </span><span class="s">"mig/19.0/pull"</span><span class="w">         </span><span class="c1"># single branch for all pulled modules</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nt">groups</span><span class="p">:</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="nt">accounting</span><span class="p">:</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="nt">branch</span><span class="p">:</span><span class="w"> </span><span class="s">"mig/19.0/accounting"</span><span class="w">      </span><span class="c1"># overrides branch_template for the group</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="nt">modules</span><span class="p">:</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">  </span><span class="nt">sale_custom</span><span class="p">:</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">port</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">"1234"</span><span class="w">                       </span><span class="c1"># → 1234-sale_custom</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">  </span><span class="nt">stock_custom</span><span class="p">:</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">port</span><span class="w">                       </span><span class="c1"># no task → mig/19.0/stock_custom</span>
+</span></code></pre></div>
+<ul>
+<li><code>branch_template</code> accepts <code>{to}</code>, <code>{module}</code> (the <code>rename</code> value when set)
+  and <code>{task}</code>. A new plan is seeded with <code>mig/{to}/{module}</code>, which is also
+  used when the key is missing.</li>
+<li>A template using <code>{task}</code> falls back to <code>mig/{to}/{module}</code> for modules
+  without a <code>task</code>.</li>
+<li>A group <code>branch</code> takes precedence over <code>branch_template</code>.</li>
+<li><code>pull_branch</code> is a literal name, not a template. It defaults to <code>mig/{to}/pull</code>.</li>
+<li><code>dest_branch</code> defaults to <code>main</code> and can be overridden at prepare time with
+  <code>--destination-branch</code>.</li>
+</ul>
 <hr>
 <h3 id="oops-upgrade-prepare">oops upgrade prepare<a class="headerlink" href="#oops-upgrade-prepare" title="Permanent link">¶</a></h3>
 <p>Prepare the upgrade worktree and destination branch.</p>
@@ -3348,7 +3384,7 @@ exists and the sentinel commit is present, reports success without touching
 anything.</p>
 <p>Must be run from the source branch. apply() works exclusively in the worktree.</p>
 <p><strong>Usage:</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>oops upgrade prepare [OPTIONS]
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>oops upgrade prepare [OPTIONS]
 </span></code></pre></div>
 <p><strong>Options:</strong></p>
 <table>
@@ -3394,13 +3430,13 @@ notice between releases. The same warning is printed at runtime.</p>
 </div>
 <p><strong>Examples:</strong></p>
 <p>Reset destination branch to a specific Odoo version tag and create the worktree:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>prepare<span class="w"> </span>--destination-ref<span class="w"> </span><span class="m">19</span>.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>prepare<span class="w"> </span>--destination-ref<span class="w"> </span><span class="m">19</span>.0
 </span></code></pre></div>
 <p>Override the destination branch name:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>prepare<span class="w"> </span>--destination-ref<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--destination-branch<span class="w"> </span>upgrade/19.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>prepare<span class="w"> </span>--destination-ref<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--destination-branch<span class="w"> </span>upgrade/19.0
 </span></code></pre></div>
 <p>Re-prepare from scratch (force):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>prepare<span class="w"> </span>--destination-ref<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--force
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>prepare<span class="w"> </span>--destination-ref<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--force
 </span></code></pre></div>
 <hr>
 <h3 id="oops-upgrade-apply">oops upgrade apply<a class="headerlink" href="#oops-upgrade-apply" title="Permanent link">¶</a></h3>
@@ -3417,7 +3453,7 @@ the main repository is never touched.</p>
 <p>Idempotent via status.yml. --force re-runs done modules. --only targets
 specific modules. --pull-only / --port-only filters by action.</p>
 <p><strong>Usage:</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>oops upgrade apply [OPTIONS]
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>oops upgrade apply [OPTIONS]
 </span></code></pre></div>
 <p><strong>Options:</strong></p>
 <table>
@@ -3493,22 +3529,22 @@ notice between releases. The same warning is printed at runtime.</p>
 </div>
 <p><strong>Examples:</strong></p>
 <p>Dry run — show what would happen without touching git:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--dry-run
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--dry-run
 </span></code></pre></div>
 <p>Apply all modules:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply
 </span></code></pre></div>
 <p>Apply specific modules only:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--only<span class="w"> </span>sale_extension,crm_custom
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--only<span class="w"> </span>sale_extension,crm_custom
 </span></code></pre></div>
 <p>Port modules only (skip pull):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--port-only
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--port-only
 </span></code></pre></div>
 <p>Pull modules only, then fast-forward-merge onto the destination branch:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--pull-only<span class="w"> </span>--merge
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--pull-only<span class="w"> </span>--merge
 </span></code></pre></div>
 <p>Re-apply already-done modules:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--force
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>--token<span class="w"> </span><span class="nv">$GH_TOKEN</span><span class="w"> </span>apply<span class="w"> </span>--force
 </span></code></pre></div>
 <hr>
 <h3 id="oops-upgrade-vanilla">oops upgrade vanilla<a class="headerlink" href="#oops-upgrade-vanilla" title="Permanent link">¶</a></h3>
@@ -3525,7 +3561,7 @@ version, stripped down to pure core, used as the base for every MdV
 (montee de version) project. Independent of state.yml/plan.yml — no
 per-module porting decisions apply here, everything non-core is removed.</p>
 <p><strong>Usage:</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>oops upgrade vanilla [OPTIONS]
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>oops upgrade vanilla [OPTIONS]
 </span></code></pre></div>
 <p><strong>Options:</strong></p>
 <table>
@@ -3601,16 +3637,16 @@ notice between releases. The same warning is printed at runtime.</p>
 </div>
 <p><strong>Examples:</strong></p>
 <p>Preview the removal plan, target image, and sync without touching git:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--dry-run
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--dry-run
 </span></code></pre></div>
 <p>Strip every non-core addon, bump to the target version, sync scaffolding, and generate the uninstall script:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0
 </span></code></pre></div>
 <p>Override the branch name:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--branch<span class="w"> </span>vanilla/19.0-cleanup
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--branch<span class="w"> </span>vanilla/19.0-cleanup
 </span></code></pre></div>
 <p>Strip and generate the script without committing (review the diff by hand first):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--force<span class="w"> </span>--no-commit
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>oops<span class="w"> </span>upgrade<span class="w"> </span>vanilla<span class="w"> </span>--to<span class="w"> </span><span class="m">19</span>.0<span class="w"> </span>--force<span class="w"> </span>--no-commit
 </span></code></pre></div>
 
 
@@ -3634,7 +3670,7 @@ notice between releases. The same warning is printed at runtime.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="September 14, 2026 15:48:55 UTC"><span class="timeago" datetime="2026-09-14T15:48:55+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="September 14, 2026 15:48:55 UTC">2026-09-14</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 22, 2026 11:36:37 UTC"><span class="timeago" datetime="2026-12-22T11:36:37+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 22, 2026 11:36:37 UTC">2026-12-22</span>
   </span>
 
     
