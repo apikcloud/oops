@@ -7,6 +7,7 @@ import { viewDepends }        from "./views/depends";
 import { viewRelease }        from "./views/release";
 import { viewChecks }         from "./views/checks";
 import { viewUpgradeAnalyze } from "./views/upgrade_analyze";
+import { viewUpgradePlan }    from "./views/upgrade_plan";
 import { viewError } from "./views/error";
 
 export type View = (root: HTMLElement, payload: Payload, source: Source) => void;
@@ -22,6 +23,7 @@ const VIEWS: Record<string, View> = {
   "project check":  viewChecks,
   "requirements check": viewChecks,
   "upgrade analyze": viewUpgradeAnalyze,
+  "upgrade plan":    viewUpgradePlan,
   "error": viewError,
 };
 

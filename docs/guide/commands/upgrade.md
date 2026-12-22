@@ -134,6 +134,51 @@ Emit JSON for downstream tooling:
 oops upgrade --token $GH_TOKEN plan --format json
 ```
 
+Open an HTML report of the plan in the browser (modules with action,
+priority, branch, task, group and tools; sortable and filterable):
+
+```bash
+oops upgrade --token $GH_TOKEN plan --format html
+```
+
+Write the HTML report to a file instead of a temp file:
+
+```bash
+oops upgrade --token $GH_TOKEN plan --format html --output-path plan.html
+```
+
+**Branch naming:**
+
+Branch names are set in the `migration` section of `.oops/upgrade/plan.yml`
+and resolved into each module's `resolved_branch` on every `plan` run:
+
+```yaml
+migration:
+  to: "19.0"
+  dest_branch: main                    # base branch of the migration
+  branch_template: "{task}-{module}"   # one branch per ported module
+  pull_branch: "mig/19.0/pull"         # single branch for all pulled modules
+groups:
+  accounting:
+    branch: "mig/19.0/accounting"      # overrides branch_template for the group
+modules:
+  sale_custom:
+    action: port
+    task: "1234"                       # → 1234-sale_custom
+  stock_custom:
+    action: port                       # no task → mig/19.0/stock_custom
+```
+
+- `branch_template` accepts `{to}`, `{module}` (the `rename` value when set)
+  and `{task}`. A new plan is seeded with `mig/{to}/{module}`, which is also
+  used when the key is missing.
+- A template using `{task}` falls back to `mig/{to}/{module}` for modules
+  without a `task`.
+- A group `branch` takes precedence over `branch_template`.
+- `pull_branch` is a literal name, not a template. It defaults to `mig/{to}/pull`.
+- `dest_branch` defaults to `main` and can be overridden at prepare time with
+  `--destination-branch`.
+
 ---
 
 ::: mkdocs-click:commands

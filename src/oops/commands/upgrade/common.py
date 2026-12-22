@@ -91,6 +91,8 @@ STATE_FILE = ARTIFACT_DIR / "state.yml"
 PLAN_FILE = ARTIFACT_DIR / "plan.yml"
 STATUS_FILE = ARTIFACT_DIR / "status.yml"
 
+DEFAULT_BRANCH_TEMPLATE = "mig/{to}/{module}"
+
 
 def artifact_path(repo_path: Path, name: Path) -> Path:
     return repo_path / name
@@ -192,7 +194,7 @@ class ModulePlan:
     """One module's intent in the migration plan.
 
     Human-owned fields: action, level, strategy, group, tools, merge_with,
-        rename, priority, reason, review, pr, repo.
+        rename, priority, reason, review, pr, repo, task.
     Machine fields (refreshed on every `plan` run, never hand-edited):
         origin, depends_on, calculated_priority, descendant_count,
         resolved_branch, resolved_tools.
@@ -219,6 +221,7 @@ class ModulePlan:
     review: bool = False
     pr: Optional[str] = None  # manual PR URL override; takes precedence over origin.pr in apply
     repo: Optional[str] = None  # manual repo override (owner/repo); takes precedence over origin.repo in apply
+    task: Optional[str] = None  # task ID, available as {task} in branch_template
 
     # ---- machine fields (set by plan, never written by human) ----
     origin: Optional[Origin] = None
@@ -340,16 +343,21 @@ def resolve_branch(mp: ModulePlan, migration: dict, groups: dict) -> str:
     """Compute the final branch name for a module.
 
     Group exception: if the module belongs to a group that defines its own
-    branch, use that. Otherwise apply branch_template.
+    branch, use that. Otherwise apply branch_template, which may use {to},
+    {module} and {task}. A template using {task} falls back to
+    DEFAULT_BRANCH_TEMPLATE for modules without a task.
     """
     if mp.group and mp.group in groups:
         group_branch = groups[mp.group].get("branch")
         if group_branch:
             return group_branch
-    template: str = migration.get("branch_template", "{to}/{module}")
+    template: str = migration.get("branch_template", DEFAULT_BRANCH_TEMPLATE)
+    if "{task}" in template and not mp.task:
+        template = DEFAULT_BRANCH_TEMPLATE
     return template.format(
         to=migration.get("to", ""),
         module=mp.rename or mp.name,
+        task=mp.task or "",
     )
 
 
@@ -436,6 +444,7 @@ def load_plan(path: Path) -> MigrationPlan:
             review=raw.get("review", False),
             pr=raw.get("pr"),
             repo=raw.get("repo"),
+            task=raw.get("task"),
             calculated_priority=raw.get("calculated_priority"),
             descendant_count=raw.get("descendant_count", 0),
             resolved_branch=raw.get("resolved_branch"),
@@ -519,7 +528,7 @@ def save_plan(path: Path, plan: MigrationPlan) -> None:  # noqa: C901
             d["origin"] = od
         if mp.depends_on:
             d["depends_on"] = mp.depends_on
-        for key in ("group", "merge_with", "rename", "priority", "reason", "pr", "repo"):
+        for key in ("group", "merge_with", "rename", "priority", "reason", "pr", "repo", "task"):
             val = getattr(mp, key)
             if val is not None:
                 d[key] = val
@@ -592,4 +601,4 @@ def get_pull_branch(migration: dict) -> str:
     if raw:
         return raw
     to = migration.get("to", "XX")
-    return f"upgrade/{to}/pull"
+    return f"mig/{to}/pull"

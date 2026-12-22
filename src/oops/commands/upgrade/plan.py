@@ -41,6 +41,7 @@ from oops.output.formatters import (
     JsonFormatter,
     OutputFormatter,
     SimpleSummaryConsoleFormatter,
+    SpaReportFormatter,
 )
 from oops.services.git import require_repository
 from oops.services.github import check_upstream_graphql
@@ -49,6 +50,7 @@ from oops.utils.render import warn_experimental
 from oops_engine.compat import Optional
 
 from .common import (
+    DEFAULT_BRANCH_TEMPLATE,
     PLAN_FILE,
     STATE_FILE,
     MigrationPlan,
@@ -62,6 +64,7 @@ from .common import (
     calculate_priority,
     compute_descendant_counts,
     get_dest_branch,
+    get_pull_branch,
     load_plan,
     load_state,
     resolve_branch,
@@ -72,6 +75,7 @@ from .common import (
 FORMATTERS: FormatterRegistry = {
     "text": SimpleSummaryConsoleFormatter,
     "json": JsonFormatter,
+    "html": SpaReportFormatter,
 }
 
 
@@ -79,7 +83,7 @@ FORMATTERS: FormatterRegistry = {
 @click.option(
     "--format",
     "output_format",
-    type=click.Choice(["text", "json"]),
+    type=click.Choice(["text", "json", "html"]),
     default="text",
     show_default=True,
 )
@@ -157,6 +161,12 @@ def main(ctx, output_format, output_path):
     result.data = {
         "cmd": "Upgrade plan",
         "plan_path": str(plan_path),
+        "migration": {
+            "from": new_plan.migration.get("from"),
+            "to": new_plan.migration.get("to"),
+            "dest_branch": get_dest_branch(new_plan.migration),
+            "pull_branch": get_pull_branch(new_plan.migration),
+        },
         "modules": modules,
         "metrics": metrics,
         "is_first_run": existing_plan is None,
@@ -200,7 +210,7 @@ def _seed_plan(state: State) -> MigrationPlan:
             "to": state.to_version,
             "source_ref": state.source_ref,
             "dest_branch": "main",
-            "branch_template": f"upgrade/{state.to_version}/{{module}}",
+            "branch_template": DEFAULT_BRANCH_TEMPLATE.replace("{to}", state.to_version),
         },
         modules=modules,
     )
@@ -255,6 +265,7 @@ def _reconcile_plan(prev: MigrationPlan, state: State, outer: "Result[None]") ->
                 review=review,
                 pr=p.pr,
                 repo=p.repo,
+                task=p.task,
             )
         else:
             # New module in state, not yet in the plan.
@@ -295,6 +306,7 @@ def _reconcile_plan(prev: MigrationPlan, state: State, outer: "Result[None]") ->
                 review=True,
                 pr=p.pr,
                 repo=p.repo,
+                task=p.task,
             )
 
     migration = dict(prev.migration)
