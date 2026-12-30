@@ -81,6 +81,8 @@ db_port = 5432
 db_user = odoo
 db_password = odoo
 admin_passwd = odoo
+http_interface =  0.0.0.0
+http_port = 8069
 """
 
 CONFIG_STARTER = """\
